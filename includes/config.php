@@ -1,0 +1,19 @@
+<?php
+
+// Nombre del sitio web y eslogan
+const SITE_NAME = "GameShop";
+const SITE_SLOGAN = "Los mejores videojuegos al mejor precio";
+const SITE_VERSION = 1.0;
+
+// Email de contacto
+const SITE_EMAIL = "info@gameshop.es";
+
+// Configuracion del carrito (UD3)
+const IVA = 0.21;
+const ENVIO_GRATIS_DESDE = 30;
+
+// Para cuando nuestra web esta en subcarpeta
+const BASE_URL = "http://localhost/gameshop";
+
+
+?>
