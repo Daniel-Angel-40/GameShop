@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 
-function badge_plataformas($plataforma)
+function badge_plataformas($plataforma): void
 {
 
   switch ($plataforma) {
@@ -37,21 +37,21 @@ function badge_plataformas($plataforma)
   }
 }
 
-function precio_formateado($precio)
+function precio_formateado($precio): string
 {
 
   return number_format($precio, 2, ',', '.') . " €";
 }
 
 
-function obtenerDestacados($productos)
+function obtenerDestacados($productos): array
 {
 
   return array_values(array_filter($productos, fn($productos) => $productos['destacado']));
 }
 
 
-function estadoStock($stock)
+function estadoStock($stock): string
 {
 
   if ($stock === 0) {
@@ -63,7 +63,8 @@ function estadoStock($stock)
   }
 }
 
-function generarSlug($titulo) {
+function generarSlug($titulo): string 
+{
 
   $slug = mb_strtolower($titulo, 'UTF-8');
 
@@ -80,7 +81,7 @@ function generarSlug($titulo) {
   return $slug;
 }
 
-function valorInventario($productos)
+function valorInventario($productos): float
 {
 
   $total = 0.00;
@@ -91,7 +92,8 @@ function valorInventario($productos)
   return $total;
 }
 
-function calcularPorcentaje($precio, $precio_antes){
+function calcularPorcentaje($precio, $precio_antes): float
+{
 
   return round(((1 - $precio / $precio_antes) * 100));
 
