@@ -72,7 +72,7 @@ include_once("juegos.php");
     $valorInventario = precio_formateado($valorInventario);
 
     foreach ($productos_destacados as $clave => $valor) {
-      $url = "?slug=". urldecode(generarSlug($valor['titulo']));
+      $url = "producto.php?slug=". urlencode(generarSlug($valor['titulo']));
       print('
     <!-- Col 1-->
     <div class="col">
@@ -114,7 +114,7 @@ include_once("juegos.php");
           <div
             class="mt-auto pt-3 d-flex justify-content-between align-items-center">
             <div>
-              <span class="fw-semibold text-primary fs-6">' . htmlspecialchars(precio_formateado($valor['precio']) . '</span>'));
+              <span class="fw-semibold text-primary fs-6">' . htmlspecialchars(precio_formateado($valor['precio'])) . '</span>');
       if ($valor['precio_antes'] != null) {
         print('<small class="text-muted text-decoration-line-through ms-1">' . htmlspecialchars(precio_formateado($valor['precio_antes'])) .
           '</small>');
@@ -138,7 +138,7 @@ include_once("juegos.php");
 
         print('</div>
             <!-- Botón añadir al carrito-->
-            <a href="carrito.php" class="btn btn-sm btn-primary">+ Carrito</a>
+            <a href="'.$url.'" class="btn btn-sm btn-primary">+ Carrito</a>
           </div>
         </div>
         <!-- Pie de la card: enlace a ficha del producto -->
