@@ -108,8 +108,9 @@ include_once("juegos.php");
             ' . htmlspecialchars(($valor['titulo'])) . '
           </h6>
           <small class="text-muted">
-           ' . htmlspecialchars($valor['genero']) . '<p>'.estadoStock($valor['stock']).'</p>
+           ' . htmlspecialchars($valor['genero']) . '
           </small>
+          <small class="d-blocl">'.estadoStock($valor['stock']).'</small>
           <!-- Precio -->
           <div
             class="mt-auto pt-3 d-flex justify-content-between align-items-center">
