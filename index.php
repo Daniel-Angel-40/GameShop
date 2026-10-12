@@ -110,7 +110,7 @@ include_once("juegos.php");
           <small class="text-muted">
            ' . htmlspecialchars($valor['genero']) . '
           </small>
-          <small class="d-blocl">'.estadoStock($valor['stock']).'</small>
+          <small class="d-block">'.htmlspecialchars(estadoStock($valor['stock'])).'</small>
           <!-- Precio -->
           <div
             class="mt-auto pt-3 d-flex justify-content-between align-items-center">
@@ -144,13 +144,13 @@ include_once("juegos.php");
         </div>
         <!-- Pie de la card: enlace a ficha del producto -->
         <div class="card-footer bg-transparent">
-          <a href="producto.php?slug" class="btn btn-sm btn-outline-secondary w-100">Ver ficha</a>
+          <a href="'.$url.'" class="btn btn-sm btn-outline-secondary w-100">Ver ficha</a>
         </div>
       </div>
     </div>');
       }
     }
-    print("Mostrando $cantProductosDestc de $cantProductos · Valor del inventario: $valorInventario");
+    print("Mostrando $cantProductosDestc de $cantProductos productos · Valor del inventario: $valorInventario");
     ?>
   </div>
 
