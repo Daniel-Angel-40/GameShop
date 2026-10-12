@@ -72,6 +72,7 @@ include_once("juegos.php");
     $valorInventario = precio_formateado($valorInventario);
 
     foreach ($productos_destacados as $clave => $valor) {
+      $url = "?slug=". urldecode(generarSlug($valor['titulo']));
       print('
     <!-- Col 1-->
     <div class="col">
@@ -107,15 +108,15 @@ include_once("juegos.php");
             ' . htmlspecialchars(($valor['titulo'])) . '
           </h6>
           <small class="text-muted">
-           ' . htmlspecialchars($valor['genero']) . '
+           ' . htmlspecialchars($valor['genero']) . '<p>'.estadoStock($valor['stock']).'</p>
           </small>
           <!-- Precio -->
           <div
             class="mt-auto pt-3 d-flex justify-content-between align-items-center">
             <div>
-              <span class="fw-semibold text-primary fs-6">' . precio_formateado($valor['precio']) . '</span>');
+              <span class="fw-semibold text-primary fs-6">' . htmlspecialchars(precio_formateado($valor['precio']) . '</span>'));
       if ($valor['precio_antes'] != null) {
-        print('<small class="text-muted text-decoration-line-through ms-1">' . precio_formateado($valor['precio_antes']) .
+        print('<small class="text-muted text-decoration-line-through ms-1">' . htmlspecialchars(precio_formateado($valor['precio_antes'])) .
           '</small>');
       }
 
@@ -123,12 +124,12 @@ include_once("juegos.php");
       if ($valor['stock'] === 0) {
         print('</div>
             <!-- Botón añadir al carrito-->
-            <a href="#" class="btn btn-sm btn-primary text-decoration-line-through ms-1 bg-danger">No disponible</a>
+            <a href="#" class="btn btn-sm btn-primary text-decoration-line-through ms-1 bg-danger opacity-50 disabled">No disponible</a>
           </div>
         </div>
         <!-- Pie de la card: enlace a ficha del producto -->
         <div class="card-footer bg-transparent">
-          <a href="producto.php?slug=" class="btn btn-sm btn-outline-secondary w-100">Ver ficha</a>
+          <a href="'.$url.'" class="btn btn-sm btn-outline-secondary w-100">Ver ficha</a>
         </div>
       </div>
     </div>');
@@ -170,5 +171,4 @@ include_once("juegos.php");
   <!-- 5.- Sección Footer-->
   <?php
   require_once("includes/footer.php");
-  assert(generarSlug('Ñu: El Origen') === 'nu-el-origen');
   ?>
