@@ -1,3 +1,10 @@
+<?php
+if(isset($_GET["plataforma"])){
+  $plataforma = $_GET["plataforma"];
+}
+require_once("juegos.php");
+require_once("includes/funciones.php")
+?>
 <!doctype html>
 <html lang="es">
   <head>
@@ -257,101 +264,57 @@
             No se encontraron juegos con los filtros seleccionados.
             <a href="catalogo.html">Ver todos</a>
         </div>
-      <div class="row row-cols-1 row-cols-md-2 row-cols-xl-3 g-4">
-        <div class="col">
-            <div class="card h-100 shadow-sm">
 
-                <div class="card-img-top bg-light d-flex align-items-center
-                              justify-content-center fs-1 position-relative"
-                     style="height:110px">
-                    🍄
-                    <div class="position-absolute top-0 start-0 m-2">
-                        <span class="badge text-bg-success">Switch</span>
-                    </div>
+        <div class="row row-cols-1 row-cols-md-2 row-cols-xl-3 g-4">
+        <?php
+        
+        foreach($productos as $clave => $valor){
+          if($valor["plataforma"] == $plataforma){
+            print('<div class="card h-100 shadow-sm">
+
+            <div class="card-img-top bg-light d-flex align-items-center
+                          justify-content-center fs-1 position-relative"
+                 style="height:110px">
+                '.htmlspecialchars($valor['emoji']));
+                
+                badge_plataformas($valor["plataforma"]);
+                print('</div>
+            
+            <div class="card-body d-flex flex-column">
+                <h6 class="card-title mb-1">
+                    '.$valor["titulo"].'
+                </h6>
+                <!-- Estrellas de valoración -->
+                <div class="text-warning small mb-1">
+                    ★★★★★
                 </div>
-
-                <div class="card-body d-flex flex-column">
-                    <h6 class="card-title mb-1">
-                        Super Mario Odyssey
-                    </h6>
-                    <!-- Estrellas de valoración -->
-                    <div class="text-warning small mb-1">
-                        ★★★★★
-                    </div>
-                    <small class="text-muted">
-                        Plataformas
-                    </small>
-                    <div class="mt-auto pt-3 d-flex justify-content-between align-items-center">
-                        <div>
-                            <span class="fw-semibold text-primary">
-                                49,99 €
-                            </span>
-                            
-                        </div>
-                        <a href="carrito.html"
-                           class="btn btn-sm btn-primary">+ Carrito</a>
-                    </div>
-                </div>
-
-                <div class="card-footer bg-transparent">
-                    <a href="producto.html"
-                       class="btn btn-sm btn-outline-secondary w-100">Ver ficha</a>
-                </div>
-
-            </div>
-        </div>
-
-        <div class="col">
-            <div class="card h-100 shadow-sm">
-
-                <div class="card-img-top bg-light d-flex align-items-center
-                              justify-content-center fs-1 position-relative"
-                     style="height:110px">
-                    ⚔️
-                    <div class="position-absolute top-0 start-0 m-2">
-                        <span class="badge text-bg-primary">PS5</span>
-                    </div>
-                    <div class="position-absolute top-0 end-0 m-2">
-                        <span class="badge text-bg-danger">
-                            5%
+                <small class="text-muted">
+                    '.$valor["genero"].'
+                </small>
+                <div class="mt-auto pt-3 d-flex justify-content-between align-items-center">
+                    <div>
+                        <span class="fw-semibold text-primary">
+                            '.htmlspecialchars(precio_formateado($valor["precio"])).'
                         </span>
+                        
                     </div>
+                    <a href="carrito.html"
+                       class="btn btn-sm btn-primary">+ Carrito</a>
                 </div>
-
-                <div class="card-body d-flex flex-column">
-                    <h6 class="card-title mb-1">
-                        Elden Ring
-                    </h6>
-                    <!-- Estrellas de valoración -->
-                    <div class="text-warning small mb-1">
-                        ★★★★☆
-                    </div>
-                    <small class="text-muted">
-                        RPG
-                    </small>
-                    <div class="mt-auto pt-3 d-flex justify-content-between align-items-center">
-                        <div>
-                            <span class="fw-semibold text-primary">
-                                39,99 €
-                            </span>
-                            <small class="text-muted text-decoration-line-through ms-1">
-                                49,99 €
-                            </small>
-                        </div>
-                        <a href="carrito.html"
-                           class="btn btn-sm btn-primary">+ Carrito</a>
-                    </div>
-                </div>
-
-                <div class="card-footer bg-transparent">
-                    <a href="producto.html"
-                       class="btn btn-sm btn-outline-secondary w-100">Ver ficha</a>
-                </div>
-
             </div>
-        </div>
 
-    </div>
+            <div class="card-footer bg-transparent">
+                <a href="producto.html"
+                   class="btn btn-sm btn-outline-secondary w-100">Ver ficha</a>
+            </div>
+
+        </div>');
+          }
+        }
+        
+        ?>
+        </div>
+      
 
 <!-- fin grid -->
 

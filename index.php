@@ -3,12 +3,12 @@
 declare(strict_types=1);
 
 $plataformas = array(
-  array("nombre" => "PlayStation 5", "icono" => "🟦"),
-  array("nombre" => "Xbox Series", "icono" => "🟩"),
-  array("nombre" => "Nintendo Switch", "icono" => "🔴"),
-  array("nombre" => "PC / Steam", "icono" => "🖥️"),
-  array("nombre" => "Móvil", "icono" => "📱"),
-  array("nombre" => "Nintendo 3DS", "icono" => "🕹️"),
+  array("nombre" => "PlayStation 5", "icono" => "🟦", "id" => "ps5"),
+  array("nombre" => "Xbox Series", "icono" => "🟩", "id" => "xbox"),
+  array("nombre" => "Nintendo Switch", "icono" => "🔴", "id" => "switch"),
+  array("nombre" => "PC / Steam", "icono" => "🖥️", "id" => "pc"),
+  array("nombre" => "Móvil", "icono" => "📱", "id" => "movil"),
+  array("nombre" => "Nintendo 3DS", "icono" => "🕹️", "id" => "3ds")
 );
 $titulo = "Inicio";
 include_once("includes/header.php");
@@ -44,7 +44,7 @@ include_once("juegos.php");
 
     foreach ($plataformas as $plataforma) {
       printf('<div class="col-6 col-md-4 col-lg-2">
-          <a href="#" class="card text-center text-decoration-none h-100 py-3">
+          <a href="catalogo.php?plataforma='.$plataforma["id"].'" class="card text-center text-decoration-none h-100 py-3">
             <div class="fs-2">%s</div>
             <small class="text-muted">%s</small>
           </a>
