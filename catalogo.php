@@ -1,7 +1,4 @@
 <?php
-if(session_status() === PHP_SESSION_NONE){
-  session_start();
-}
 $plataforma = $_GET["plataforma"] ?? null;
 $genero = $_GET["genero"] ?? null;
 require_once("juegos.php");
