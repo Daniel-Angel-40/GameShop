@@ -1,3 +1,6 @@
+<?php
+require_once("includes/carrito.php");
+?>
 <!doctype html>
 <html lang="es">
   <head>
