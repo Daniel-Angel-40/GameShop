@@ -318,7 +318,7 @@ $resultados = array_filter($productos, function($p) use ($plataforma, $genero) {
             </div>
 
             <div class="card-footer bg-transparent">
-                <a href="producto.php?=id='.$valor["id"].'"
+                <a href="producto.php?id='.$valor["id"].'"
                    class="btn btn-sm btn-outline-secondary w-100">Ver ficha</a>
             </div>
 
