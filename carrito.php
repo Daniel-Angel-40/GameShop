@@ -1,5 +1,32 @@
 <?php
 require_once("includes/carrito.php");
+require_once("includes/funciones.php");
+require_once("juegos.php");
+
+if($_SERVER["REQUEST_METHOD"] === "POST"){
+$id = intval($_POST["id"] ?? 0);
+$cantidad = intval($_POST["cantidad"] ?? 0);
+$accion = $_POST["accion"] ?? null;
+
+$producto = buscarProducto($productos, $id);
+
+if($accion === "agregar") {
+
+    agregarAlCarrito($producto, $cantidad);
+    guardarMensaje("success", "«".$producto['titulo']."» añadido al carrito.");
+} elseif($cantidad < 1 || $cantidad > 10){
+    guardarMensaje("danger", "La cantidad debe estar entre 1 y 10");
+} elseif($id === 0 || $producto === null){
+  guardarMensaje("danger", "Ese producto no existe.");
+} elseif($producto['stock'] === 0){
+  guardarMensaje("warning", "«".$producto['titulo']."» esta agotado." );
+} elseif($cantidad > $producto['stock']){
+  guardarMensaje("warning", "Solo pudes llevar ".$producto['stock']. "unidad(es) de «".$producto['titulo']."».");
+}
+
+header("Location: carrito.php");
+exit;
+}
 ?>
 <!doctype html>
 <html lang="es">
@@ -26,7 +53,7 @@ require_once("includes/carrito.php");
     <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
       <div class="container">
         <!-- Logo -->
-        <a class="navbar-brand fw-semibold" href="#">🎮 GameShop</a>
+        <a class="navbar-brand fw-semibold" href="index.php">🎮 GameShop</a>
         <!-- Botón colapso móvil -->
         <button
           class="navbar-toggler"
@@ -39,8 +66,8 @@ require_once("includes/carrito.php");
         <!-- Links de navegación -->
         <div class="collapse navbar-collapse" id="navMenu">
           <ul class="navbar-nav me-auto">
-            <li class="nav-item"><a class="nav-link" href="#">Inicio</a></li>
-            <li class="nav-item"><a class="nav-link" href="#">Catálogo</a></li>
+            <li class="nav-item"><a class="nav-link" href="index.php">Inicio</a></li>
+            <li class="nav-item"><a class="nav-link" href="catalogo.php">Catálogo</a></li>
             <li class="nav-item"><a class="nav-link" href="#">Contacto</a></li>
           </ul>
           <!-- Zona derecha: carrito + login -->
@@ -61,6 +88,14 @@ require_once("includes/carrito.php");
       </div>
     </nav>
     <main class="container my-4">
+      <?php
+      $mensaje = leerMensaje();
+      ?>
+    <?php if ($mensaje): ?>
+      <div class="alert alert-<?= $mensaje['tipo'] ?>">
+          <?= $mensaje['texto'] ?>
+      </div>
+    <?php endif; ?>
 
 <div class="text-center py-5">
     <div class="fs-1 mb-3">🛒</div>

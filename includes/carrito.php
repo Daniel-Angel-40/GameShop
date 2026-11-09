@@ -19,4 +19,13 @@ function agregarAlCarrito(array $producto, int $cantidad): int {
     return $nueva;
 }
 
+function guardarMensaje(string $tipo, string $texto): void{
+    $_SESSION['mensaje'] = ['tipo' => $tipo, 'texto' => $texto];
+}
+
+function leerMensaje(): ?array{
+    $mensaje = $_SESSION['mensaje'] ?? null;
+    unset($_SESSION['mensaje']);
+    return $mensaje;
+}
 ?>
