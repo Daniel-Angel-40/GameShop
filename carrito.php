@@ -72,7 +72,7 @@
         </div>
 
     <div class="mt-3">
-        <a href="catalogo.html" class="btn btn-primary">← Volver al catálogo</a>
+        <a href="catalogo.php" class="btn btn-primary">← Volver al catálogo</a>
     </div>
 </div>
         </main>

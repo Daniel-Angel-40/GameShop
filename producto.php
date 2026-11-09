@@ -36,8 +36,8 @@
         <!-- Links de navegación -->
         <div class="collapse navbar-collapse" id="navMenu">
           <ul class="navbar-nav me-auto">
-            <li class="nav-item"><a class="nav-link" href="#">Inicio</a></li>
-            <li class="nav-item"><a class="nav-link" href="#">Catálogo</a></li>
+            <li class="nav-item"><a class="nav-link" href="index.php">Inicio</a></li>
+            <li class="nav-item"><a class="nav-link" href="catalogo.php">Catálogo</a></li>
             <li class="nav-item"><a class="nav-link" href="#">Contacto</a></li>
           </ul>
           <!-- Zona derecha: carrito + login -->
@@ -63,10 +63,10 @@
 <nav aria-label="breadcrumb" class="mb-4">
     <ol class="breadcrumb">
         <li class="breadcrumb-item">
-            <a href="#">Inicio</a>
+            <a href="index.php">Inicio</a>
         </li>
         <li class="breadcrumb-item">
-            <a href="#">Catálogo</a>
+            <a href="catalogo.php">Catálogo</a>
         </li>
         <li class="breadcrumb-item active">
             Zelda: Tears of the Kingdom
