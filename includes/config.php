@@ -1,5 +1,7 @@
 <?php
-
+if(session_status() === PHP_SESSION_NONE){
+    session_start();
+  }
 // Nombre del sitio web y eslogan
 const SITE_NAME = "GameShop";
 const SITE_SLOGAN = "Los mejores videojuegos al mejor precio";
