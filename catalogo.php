@@ -1,9 +1,12 @@
 <?php
-if(isset($_GET["plataforma"])){
-  $plataforma = $_GET["plataforma"];
-}
+$plataforma = $_GET["plataforma"] ?? null;
+$genero = $_GET["genero"] ?? null;
 require_once("juegos.php");
-require_once("includes/funciones.php")
+require_once("includes/funciones.php");
+$resultados = array_filter($productos, function($p) use ($plataforma, $genero) {
+  return ($plataforma === null || $p["plataforma"] == $plataforma)
+      && ($genero === null || $p["genero"] == $genero);
+});
 ?>
 <!doctype html>
 <html lang="es">
@@ -88,7 +91,7 @@ require_once("includes/funciones.php")
 
         <!-- El formulario usa GET para que los filtros aparezcan en la URL.
              Esto permite compartir la URL filtrada y que el botón "atrás" funcione. -->
-        <form method="GET" class="card-body">
+        <form method="GET" class="card-body" action="catalogo.php">
 
             <!-- PLATAFORMA -->
             <p class="text-uppercase text-muted small fw-semibold mb-2">Plataforma</p>
@@ -96,7 +99,7 @@ require_once("includes/funciones.php")
                 <div class="form-check mb-1">
                     <input class="form-check-input" type="radio"
                            name="plataforma"
-                           value="PS5"
+                           value="ps5"
                            id="plat_PS5"
                     >
                     <label class="form-check-label"
@@ -107,7 +110,7 @@ require_once("includes/funciones.php")
                 <div class="form-check mb-1">
                     <input class="form-check-input" type="radio"
                            name="plataforma"
-                           value="Switch"
+                           value="switch"
                            id="plat_Switch"
                     >
                     <label class="form-check-label"
@@ -118,7 +121,7 @@ require_once("includes/funciones.php")
                 <div class="form-check mb-1">
                     <input class="form-check-input" type="radio"
                            name="plataforma"
-                           value="PC"
+                           value="pc"
                            id="plat_PC"
                     >
                     <label class="form-check-label"
@@ -129,7 +132,7 @@ require_once("includes/funciones.php")
                 <div class="form-check mb-1">
                     <input class="form-check-input" type="radio"
                            name="plataforma"
-                           value="XBOX"
+                           value="xbox"
                            id="plat_XBOX"
                     >
                     <label class="form-check-label"
@@ -149,7 +152,7 @@ require_once("includes/funciones.php")
                 <div class="form-check mb-1">
                     <input class="form-check-input" type="radio"
                            name="genero"
-                           value="Aventuras"
+                           value="aventura"
                            id="gen_Aventuras">
                     <label class="form-check-label"
                            for="gen_Aventuras">
@@ -190,7 +193,7 @@ require_once("includes/funciones.php")
                 <div class="form-check mb-1">
                     <input class="form-check-input" type="radio"
                            name="genero"
-                           value="Shooter"
+                           value="shooter"
                            id="gen_Shooter">
                     <label class="form-check-label"
                            for="gen_Shooter">
@@ -227,7 +230,7 @@ require_once("includes/funciones.php")
                 <button type="submit" class="btn btn-primary btn-sm">
                     Aplicar filtros
                 </button>
-                <a href="catalogo.html" class="btn btn-outline-secondary btn-sm">
+                <a href="catalogo.php" class="btn btn-outline-secondary btn-sm">
                     Limpiar filtros
                 </a>
             </div>
@@ -243,7 +246,7 @@ require_once("includes/funciones.php")
     <!-- CABECERA: resultados + ordenación -->
     <div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
         <span class="text-muted small">
-            Mostrando <strong>10 </strong> juegos
+            Mostrando <strong><?= count($resultados) ?> </strong> juegos
         </span>
         <select class="form-select form-select-sm w-auto">
             <option value="1" selected>Nombre A–Z</option>
@@ -260,16 +263,24 @@ require_once("includes/funciones.php")
     </div>
 
     <!-- GRID DE PRODUCTOS -->
-        <div class="alert alert-info">
+    <?php
+      if(empty($resultados)){
+        print('<div class="alert alert-info">
             No se encontraron juegos con los filtros seleccionados.
             <a href="catalogo.html">Ver todos</a>
-        </div>
+        </div>');
+      }
+      ?>
 
         <div class="row row-cols-1 row-cols-md-2 row-cols-xl-3 g-4">
         <?php
         
-        foreach($productos as $clave => $valor){
-          if($valor["plataforma"] == $plataforma){
+        foreach($resultados as $clave => $valor){
+          if($valor["stock"] === 0){
+            $noDisponible = "btn btn-sm btn-primary text-decoration-line-through ms-1 bg-danger opacity-50 disabled"; 
+          } else {
+            $noDisponible = 'btn btn-sm btn-primary';
+          }
             print('<div class="card h-100 shadow-sm">
 
             <div class="card-img-top bg-light d-flex align-items-center
@@ -299,7 +310,7 @@ require_once("includes/funciones.php")
                         
                     </div>
                     <a href="carrito.html"
-                       class="btn btn-sm btn-primary">+ Carrito</a>
+                       class="'.$noDisponible.'">+ Carrito</a>
                 </div>
             </div>
 
@@ -309,9 +320,11 @@ require_once("includes/funciones.php")
             </div>
 
         </div>');
-          }
+
+
+
         }
-        
+      
         ?>
         </div>
       

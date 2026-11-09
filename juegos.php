@@ -4,7 +4,7 @@ $productos = [
     [
       "id" => 1,
       "titulo" => "Zelda: Tears of the kindom",
-      "genero" => "Aventura",
+      "genero" => "aventura",
       "plataforma" => "switch",
       "precio" => 59.99,
       "precio_antes" => 70.00,
@@ -34,7 +34,7 @@ $productos = [
       "precio_antes" => null,
       "stock" => 0,
       "lanzamiento" => "2026-07-12",
-      "destacado" => true,
+      "destacado" => false,
       "emoji" => "⚽"
     ],
     [
@@ -64,11 +64,11 @@ $productos = [
     [
       "id" => 6,
       "titulo" => "Persona 5 Royal",
-      "genero" => "JRPG",
+      "genero" => "RPG",
       "plataforma" => "pc",
       "precio" => 49.99,
       "precio_antes" => 79.99,
-      "destacado" => false,
+      "destacado" => true,
       "stock" => 7,
       "lanzamiento" => "2022-10-21",
       "emoji" => "🎭" 
@@ -76,7 +76,7 @@ $productos = [
     [
       "id" => 7,
       "titulo" => "Subnautica 2",
-      "genero" => "Aventura",
+      "genero" => "aventura",
       "plataforma" => "ps5",
       "precio" => 69.99,
       "precio_antes" => null,
@@ -88,7 +88,7 @@ $productos = [
     [
       "id" => 8,
       "titulo" => "No Man'S Sky",
-      "genero" => "Supervivencia",
+      "genero" => "shooter",
       "plataforma" => "xbox",
       "precio" => 79.99,
       "precio_antes" => null,
