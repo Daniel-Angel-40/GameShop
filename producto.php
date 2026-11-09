@@ -152,10 +152,10 @@ if($producto === null){
             <?php
             if($producto["precio_antes"] !== null){
                 print('<span class="fs-5 text-muted text-decoration-line-through ms-2">
-                  <?= htmlspecialchars(precio_formateado($producto["precio_antes"]))?>
+                   '.htmlspecialchars(precio_formateado($producto["precio_antes"])).'
                 </span>
                 <span class="badge text-bg-danger ms-2">
-                  Ahorras <?= $producto["precio_antes"] - $producto["precio"]?> €
+                  Ahorras ' .$producto["precio_antes"] - $producto["precio"].' €
                 </span>');
             }
               ?>
