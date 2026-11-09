@@ -309,8 +309,11 @@ $resultados = array_filter($productos, function($p) use ($plataforma, $genero) {
                         </span>
                         
                     </div>
-                    <a href="carrito.php"
-                       class="'.$noDisponible.'">+ Carrito</a>
+                    <form action="carrito.php" method="post">
+                    <input type="hidden" name="id" value="'.$valor["id"].'">
+                    <input type="hidden" name="cantidad" value="1">
+                    <button type="submit" name="accion" value="agregar" class="'.$noDisponible.'">+ Carrito</button>
+                </form>
                 </div>
             </div>
 
