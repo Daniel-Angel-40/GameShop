@@ -139,12 +139,16 @@ include_once("juegos.php");
 
         print('</div>
             <!-- Botón añadir al carrito-->
-            <a href="'.$url.'" class="btn btn-sm btn-primary">+ Carrito</a>
+            <form action="carrito.php" method="post">
+            <input type="hidden" name="id" value="'.$valor["id"].'">
+            <input type="hidden" name="cantidad" value="1">
+            <button type="submit" name="accion" value="agregar" class="btn btn-sm btn-primary">+ Carrito</button>
+        </form>
           </div>
         </div>
         <!-- Pie de la card: enlace a ficha del producto -->
         <div class="card-footer bg-transparent">
-          <a href="'.$url.'" class="btn btn-sm btn-outline-secondary w-100">Ver ficha</a>
+          <a href="producto.php?id='.$valor['id'].'" class="btn btn-sm btn-outline-secondary w-100">Ver ficha</a>
         </div>
       </div>
     </div>');
