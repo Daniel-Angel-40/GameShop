@@ -180,14 +180,19 @@ if($producto === null){
         </a>
 
         <!-- Aviso de envío gratis -->
-            <div class="alert alert-success d-flex align-items-center mt-3 py-2">
+        <?php
+        if($producto["precio"] >= ENVIO_GRATIS_DESDE){
+            print('<div class="alert alert-success d-flex align-items-center mt-3 py-2">
                 ✅ Este producto incluye envío gratis
-            </div>
-            <div class="alert alert-light d-flex align-items-center mt-3 py-2">
+            </div>');
+        } else {
+            print('<div class="alert alert-light d-flex align-items-center mt-3 py-2">
                 🚚 Añade <strong>&nbsp;
-                    5,01 €
+                    '.ENVIO_GRATIS_DESDE - $producto["precio"].' €
                 </strong>&nbsp; más para envío gratis
-            </div>
+            </div>');
+          }
+            ?>
     </div>
 </div>
 <!-- fin row ficha -->
