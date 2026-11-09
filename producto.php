@@ -1,3 +1,22 @@
+<?php
+require_once("includes/config.php");
+require_once("juegos.php");
+require_once("includes/funciones.php");
+$id = intval($_GET['id'] ?? 0);
+
+$producto = null;
+
+foreach($productos as $p){
+  if($p["id"] === $id){
+    $producto = $p;
+    break;
+  }
+}
+
+if($producto === null){
+  die("Producto no encontrado");
+}
+?>
 <!doctype html>
 <html lang="es">
   <head>
@@ -69,7 +88,7 @@
             <a href="catalogo.php">Catálogo</a>
         </li>
         <li class="breadcrumb-item active">
-            Zelda: Tears of the Kingdom
+            <?=$producto["titulo"]?>
         </li>
     </ol>
 </nav>
@@ -82,12 +101,16 @@
         <div class="bg-light rounded-3 d-flex align-items-center
                       justify-content-center position-relative"
              style="height: 320px; font-size: 7rem;">
-            🧝
+            <?= $producto["emoji"]?>
             <!-- Badge oferta si aplica -->
-                <span class="position-absolute top-0 end-0 m-3
+            <?php
+            if($producto["precio_antes"] !== null){
+                print('<span class="position-absolute top-0 end-0 m-3
                              badge text-bg-danger fs-6">
-                    -10%
-                </span>
+                    '.calcularPorcentaje($producto["precio"], $producto["precio_antes"]).'%
+                </span>');
+              } 
+              ?>
         </div>
     </div>
 
@@ -96,15 +119,15 @@
 
         <!-- Badge plataforma + género -->
         <div class="d-flex gap-2 mb-2">
-            <span class="badge text-bg-success">Switch</span>
+            <span class="badge text-bg-success"><?=$producto["plataforma"]?></span>
             <span class="badge text-bg-secondary">
-                Aventura
+                <?=htmlspecialchars($producto["genero"])?>
             </span>
         </div>
 
         <!-- Título -->
         <h1 class="h2 fw-semibold mb-2">
-            Zelda: Tears of the Kingdom
+            <?= $producto["titulo"]?>
         </h1>
 
         <!-- Estrellas -->
@@ -123,24 +146,36 @@
         <!-- Bloque de precio -->
         <div class="mb-4">
             <span class="fs-3 fw-bold text-primary">
-                59,99 €
+              <?= htmlspecialchars(precio_formateado($producto["precio"]))?>
             </span>
            
-                <span class="fs-5 text-muted text-decoration-line-through ms-2">
-                    69,99 €
+            <?php
+            if($producto["precio_antes"] !== null){
+                print('<span class="fs-5 text-muted text-decoration-line-through ms-2">
+                  <?= htmlspecialchars(precio_formateado($producto["precio_antes"]))?>
                 </span>
                 <span class="badge text-bg-danger ms-2">
-                    Ahorras 10,00 €
-                </span>
+                  Ahorras <?= $producto["precio_antes"] - $producto["precio"]?> €
+                </span>');
+            }
+              ?>
         </div>
 
         <!-- Versión UD2: enlace GET -->
-        <a href="#"
-           class="btn btn-primary btn-lg me-2">
-            🛒 Añadir al carrito
-        </a>
-
-        <a href="catalogo.html" class="btn btn-outline-secondary btn-lg">
+        <?php
+        if($producto["stock"] === 0){
+          $noDisponible = "btn btn-sm btn-primary text-decoration-line-through ms-1 bg-danger opacity-50 disabled"; 
+        } else {
+          $noDisponible = 'btn btn-sm btn-primary';
+        }
+        print('
+        <form action="carrito.php" method="post">
+                    <input type="hidden" name="id" value="'.$producto["id"].'">
+                    <input type="hidden" name="cantidad" value="1">
+                    <button type="submit" name="accion" value="agregar" class="'.$noDisponible.'">+ Carrito</button>
+                </form>');
+        ?>
+        <a href="catalogo.php" class="btn btn-outline-secondary btn-lg">
             ← Volver al catálogo
         </a>
 
