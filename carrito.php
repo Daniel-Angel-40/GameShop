@@ -93,26 +93,46 @@ exit;
       ?>
     <?php if ($mensaje): ?>
       <div class="alert alert-<?= $mensaje['tipo'] ?>">
-          <?= $mensaje['texto'] ?>
+          <?= htmlspecialchars($mensaje['texto']) ?>
       </div>
     <?php endif; ?>
 
-<div class="text-center py-5">
-    <div class="fs-1 mb-3">🛒</div>
-    <h3>Carrito en construcción</h3>
-    <p class="text-muted">Lo implementaremos en UD3 con $_SESSION.</p>
 
     
-        <!-- Feedback didáctico:  -->
-        <div class="alert alert-info d-inline-block mt-3">
-            GET recibido: producto_id
-            
-        </div>
+      <?php $lineas = lineasCarrito($productos); ?>
 
-    <div class="mt-3">
-        <a href="catalogo.php" class="btn btn-primary">← Volver al catálogo</a>
-    </div>
-</div>
+    <?php if (empty($lineas)): ?>
+      <div class="text-center py-5">
+    <h3>Tu carrito está vacío</h3>
+    <a href="catalogo.php" class="btn btn-primary mt-3">← Volver al catálogo</a>
+  </div>
+      <?php else: ?>
+       <div class="table-responsive">
+    <table class="table table-striped align-middle">
+      <thead>
+        <tr>
+          <th>Juego</th>
+          <th class="text-end">Precio unitario</th>
+          <th class="text-center">Cantidad</th>
+          <th class="text-end">Subtotal</th>
+          <th class="text-end">Acciones</th>
+        </tr>
+      </thead>
+      <tbody>
+        <?php foreach ($lineas as $l): ?>
+          <tr>
+            <td><?= htmlspecialchars($l['producto']) ?></td>
+            <td class="text-end"><?= precio_formateado($l['unitario']) ?></td>
+            <td class="text-center"><?= $l['cantidad'] ?></td>
+            <td class="text-end"><?= precio_formateado($l['subtotal']) ?></td>
+            <td class="text-end"></td>
+          </tr>
+        <?php endforeach; ?>
+      </tbody>
+    </table>
+  </div>
+<?php endif; ?>
+
         </main>
     <!-- 5.- Sección Footer-->
     <footer class="bg-dark text-light py-4 mt-5">
