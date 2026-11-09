@@ -15,5 +15,6 @@ const ENVIO_GRATIS_DESDE = 30;
 // Para cuando nuestra web esta en subcarpeta
 const BASE_URL = "http://localhost/gameshop";
 
-
+const COSTE_ENVIO = 4.95; // € por pedido
+const MAX_POR_PRODUCTO = 10; // unidades maximas de un mismo juego
 ?>
