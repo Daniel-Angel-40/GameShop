@@ -10,11 +10,11 @@ function agregarAlCarrito(array $producto, int $cantidad): int {
     
     $id = $producto["id"];
     $limite = min($producto["stock"], MAX_POR_PRODUCTO);
-    $actual = $_SESSION['carrito']['id'] ?? 0;
+    $actual = $_SESSION['carrito'][$id] ?? 0;
 
     $nueva = max(0, min($actual + $cantidad, $limite));
 
-    $_SESSION['carrito']["id"] = $nueva;
+    $_SESSION['carrito'][$id] = $nueva;
     
     return $nueva;
 }
