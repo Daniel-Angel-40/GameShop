@@ -64,41 +64,10 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 </head>
 
 <body>
-  <!-- 1.- Sección menú de navegación-->
-  <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
-    <div class="container">
-      <!-- Logo -->
-      <a class="navbar-brand fw-semibold" href="index.php">🎮 GameShop</a>
-      <!-- Botón colapso móvil -->
-      <button
-        class="navbar-toggler"
-        type="button"
-        data-bs-toggle="collapse"
-        data-bs-target="#navMenu">
-        <span class="navbar-toggler-icon"></span>
-      </button>
-      <!-- Links de navegación -->
-      <div class="collapse navbar-collapse" id="navMenu">
-        <ul class="navbar-nav me-auto">
-          <li class="nav-item"><a class="nav-link" href="index.php">Inicio</a></li>
-          <li class="nav-item"><a class="nav-link" href="catalogo.php">Catálogo</a></li>
-          <li class="nav-item"><a class="nav-link" href="#">Contacto</a></li>
-        </ul>
-        <!-- Zona derecha: carrito + login -->
-        <div class="d-flex align-items-center gap-3">
-          <!-- Carrito con badge -->
-          <a href="#" class="btn btn-outline-light btn-sm position-relative">
-            <i class="bi bi-cart3"></i>
-            <span
-              class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">1</span>
-          </a>
-          <!-- Login / Usuario (UD3 en adelante) -->
-          <span class="text-light small">Hola, Paco</span>
-          <a href="#" class="btn btn-outline-secondary btn-sm">Salir</a>
-        </div>
-      </div>
-    </div>
-  </nav>
+  <?php 
+    require_once("includes/header.php");
+  ?>
+ 
   <main class="container my-4">
     <?php
     $mensaje = leerMensaje();
@@ -161,10 +130,6 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
     <?php
     $totales = totalesCarrito($lineas);
-    $numeroProductos = 0;
-    foreach ($lineas as $l) {
-      $numeroProductos += $l['cantidad'];
-    }
     ?>
 
     <div class="col-lg-4 ms-auto">
@@ -173,7 +138,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
           <h5 class="card-title text-center">Resumen del pedido</h5>
 
           <div class="d-flex justify-content-between">
-            <span>Productos (<?= $numeroProductos ?>)</span>
+            <span>Productos (<?= unidadesEnCarrito() ?>)</span>
             <span><?= precio_formateado($totales['productos']) ?></span>
           </div>
 

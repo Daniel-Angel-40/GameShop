@@ -107,4 +107,8 @@ function totalesCarrito(array $lineas): array{
         'faltaEnvioGratis' => $faltaEnvioGratis
     ];
 }
+
+function unidadesEnCarrito(): int{
+    return array_sum($_SESSION['carrito']);
+}
 ?>
