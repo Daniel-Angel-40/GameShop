@@ -10,9 +10,9 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
   $producto = buscarProducto($productos, $id);
 
-  switch($accion){
+  switch ($accion) {
     case "agregar":
-      if($cantidad < 1 || $cantidad > 10) {
+      if ($cantidad < 1 || $cantidad > 10) {
         guardarMensaje("danger", "La cantidad debe estar entre 1 y 10");
       } elseif ($id === 0 || $producto === null) {
         guardarMensaje("danger", "Ese producto no existe.");
@@ -22,7 +22,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         guardarMensaje("warning", "Solo pudes llevar " . $producto['stock'] . "unidad(es) de «" . $producto['titulo'] . "».");
       } else {
         agregarAlCarrito($producto, $cantidad);
-    guardarMensaje("success", "«" . $producto['titulo'] . "» añadido al carrito.");
+        guardarMensaje("success", "«" . $producto['titulo'] . "» añadido al carrito.");
       }
       break;
     case "actualizar":
@@ -34,7 +34,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     case "vaciar":
       vaciarCarrito();
       break;
-      default:
+    default:
       print('<div class="alert alert-danger">Accion no valida</div>');
   }
 
@@ -137,20 +137,21 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
                 <td class="text-end"><?= precio_formateado($l['unitario']) ?></td>
                 <td class="text-center"><?= $l['cantidad'] ?></td>
                 <td class="text-end"><?= precio_formateado($l['subtotal']) ?></td>
-                <td class="text-end">  <!-- Cambiar cantidad -->
-    <form method="post" action="carrito.php" class="d-flex gap-1">
-      <input type="hidden" name="accion" value="actualizar">
-      <input type="hidden" name="id" value="<?= $l['id'] ?>">
-      <input type="number" name="cantidad" value="<?= $l['cantidad'] ?>"
-        min="0" max="10" class="form-control form-control-sm">
-      <button type="submit" class="btn btn-sm btn-outlinesecondary">↻</button>
-    </form>
-    <!-- Eliminar -->
-    <form method="post" action="carrito.php">
-      <input type="hidden" name="accion" value="eliminar">
-      <input type="hidden" name="id" value="<?= $l['id'] ?>">
-      <button type="submit" class="btn btn-sm btn-outlinedanger">🗑</button>
-    </form></td>
+                <td class="text-end"> <!-- Cambiar cantidad -->
+                  <form method="post" action="carrito.php" class="d-flex gap-1">
+                    <input type="hidden" name="accion" value="actualizar">
+                    <input type="hidden" name="id" value="<?= $l['id'] ?>">
+                    <input type="number" name="cantidad" value="<?= $l['cantidad'] ?>"
+                      min="0" max="10" class="form-control form-control-sm">
+                    <button type="submit" class="btn btn-sm btn-outlinesecondary">↻</button>
+                  </form>
+                  <!-- Eliminar -->
+                  <form method="post" action="carrito.php">
+                    <input type="hidden" name="accion" value="eliminar">
+                    <input type="hidden" name="id" value="<?= $l['id'] ?>">
+                    <button type="submit" class="btn btn-sm btn-outlinedanger">🗑</button>
+                  </form>
+                </td>
               </tr>
             <?php endforeach; ?>
           </tbody>
@@ -158,12 +159,63 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
       </div>
     <?php endif; ?>
 
-    <?php if(!empty($_SESSION['carrito'])): ?>
-    <form method="post" action="carrito.php">
-<input type="hidden" name="accion" value="vaciar">
-<button type="submit" class="btn btn-sm btn-outlinedanger">Vaciar Carrito</button>
-</form>
-<?php endif; ?>
+    <?php
+    $totales = totalesCarrito($lineas);
+    $numeroProductos = 0;
+    foreach ($lineas as $l) {
+      $numeroProductos += $l['cantidad'];
+    }
+    ?>
+
+    <div class="col-lg-4 ms-auto">
+      <div class="card shadow-sm">
+        <div class="card-body">
+          <h5 class="card-title text-center">Resumen del pedido</h5>
+
+          <div class="d-flex justify-content-between">
+            <span>Productos (<?= $numeroProductos ?>)</span>
+            <span><?= precio_formateado($totales['productos']) ?></span>
+          </div>
+
+          <div class="d-flex justify-content-between">
+            <span>Envío</span>
+            <?php if ($totales['faltaEnvioGratis'] === 0.0): ?>
+              <span class="text-success">Gratis</span>
+            <?php else: ?>
+              <span><?= precio_formateado($totales['envio']) ?></span>
+            <?php endif; ?>
+            <?php if ($totales['faltaEnvioGratis'] > 0): ?>
+              <div class="small text-muted text-end">
+                Te faltan <?= precio_formateado($totales['faltaEnvioGratis']) ?> para el envío gratis
+              </div>
+            <?php endif; ?>
+          </div>
+
+          <hr>
+
+          <div class="d-flex justify-content-between fw-bold fs-5">
+            <span>Total</span>
+            <span><?= precio_formateado($totales['total']) ?></span>
+          </div>
+
+          <div class="d-flex justify-content-between small text-muted mt-2">
+            <span>Base imponible</span>
+            <span><?= precio_formateado($totales['base']) ?></span>
+          </div>
+          <div class="d-flex justify-content-between small text-muted">
+            <span>IVA (21 %) incluido</span>
+            <span><?= precio_formateado($totales['iva']) ?></span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <?php if (!empty($_SESSION['carrito'])): ?>
+      <form method="post" action="carrito.php">
+        <input type="hidden" name="accion" value="vaciar">
+        <button type="submit" class="btn btn-sm btn-outlinedanger">Vaciar Carrito</button>
+      </form>
+    <?php endif; ?>
   </main>
   <!-- 5.- Sección Footer-->
   <footer class="bg-dark text-light py-4 mt-5">

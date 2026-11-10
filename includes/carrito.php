@@ -1,6 +1,5 @@
 <?php
 
-use function PHPSTORM_META\map;
 
 require_once("juegos.php");
 require_once("includes/config.php");
@@ -68,9 +67,44 @@ function actualizarCantidad(array $producto, int $cantidad): int{
 
     if($nueva === 0){
         unset($_SESSION['carrito'][$id]);
+        guardarMensaje("warning", "Se han eliminado todos los productos");
     } else {
         $_SESSION['carrito'][$id] = $nueva;
+        guardarMensaje("success", "Cantidad total: $nueva del producto producto.(Si no se modifica el numero es porque no queda mas stock)");
     }
     return $nueva;
+}
+
+function totalesCarrito(array $lineas): array{
+    $productos = round(array_sum(array_column($lineas, 'subtotal')), 2);
+
+    if(empty($productos)){
+        $envio = 0.0;
+    } elseif($productos >= ENVIO_GRATIS_DESDE){
+        $envio = 0.0;
+    } else {
+        $envio = COSTE_ENVIO;
+    }
+
+    $total = $productos + $envio;
+
+    $base = $total / 1.21;
+
+    $iva = $total - $base;
+
+    if($envio !== 0.0){
+        $faltaEnvioGratis = ENVIO_GRATIS_DESDE - $productos;
+    } else {
+        $faltaEnvioGratis = 0.0;
+    }
+
+    return [
+        'productos' => $productos,
+        'envio' => $envio,
+        'total' => $total,
+        'base' => $base,
+        'iva' => $iva,
+        'faltaEnvioGratis' => $faltaEnvioGratis
+    ];
 }
 ?>
