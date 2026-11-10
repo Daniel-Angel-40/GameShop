@@ -109,6 +109,9 @@ function totalesCarrito(array $lineas): array{
 }
 
 function unidadesEnCarrito(): int{
-    return array_sum($_SESSION['carrito']);
+    if(empty($_SESSION['carrito'])){
+        return 0;
+    }
+    return array_sum($_SESSION['carrito']) ?? 0;
 }
 ?>
