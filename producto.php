@@ -1,6 +1,5 @@
 <?php
 require_once("includes/inicio.php");
-require_once("juegos.php");
 $id = intval($_GET['id'] ?? 0);
 
 $producto = null;

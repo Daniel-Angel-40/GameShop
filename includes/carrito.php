@@ -1,9 +1,7 @@
 <?php
 
 
-require_once("juegos.php");
-require_once("includes/config.php");
-require_once("includes/funciones.php");
+require_once("includes/inicio.php");
 
 function obtenerCarrito(): array {
     return $_SESSION['carrito'] ?? [];

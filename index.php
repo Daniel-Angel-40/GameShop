@@ -13,7 +13,6 @@ $plataformas = array(
 );
 $titulo = "Inicio";
 include_once("includes/header.php");
-include_once("juegos.php");
 ?>
 
 <body>

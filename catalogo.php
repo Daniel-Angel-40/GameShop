@@ -2,7 +2,6 @@
 require_once("includes/inicio.php");
 $plataforma = $_GET["plataforma"] ?? null;
 $genero = $_GET["genero"] ?? null;
-require_once("juegos.php");
 require_once("includes/funciones.php");
 $resultados = array_filter($productos, function($p) use ($plataforma, $genero) {
   return ($plataforma === null || $p["plataforma"] == $plataforma)
