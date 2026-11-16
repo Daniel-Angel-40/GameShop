@@ -1,6 +1,6 @@
 <?php
+require_once("includes/inicio.php");
 require_once("includes/carrito.php");
-require_once("includes/funciones.php");
 require_once("juegos.php");
 
 if ($_SERVER["REQUEST_METHOD"] === "POST") {

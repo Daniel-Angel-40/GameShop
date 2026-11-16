@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+require_once("includes/inicio.php");
 $plataformas = array(
   array("nombre" => "PlayStation 5", "icono" => "🟦", "id" => "ps5"),
   array("nombre" => "Xbox Series", "icono" => "🟩", "id" => "xbox"),
@@ -12,7 +13,6 @@ $plataformas = array(
 );
 $titulo = "Inicio";
 include_once("includes/header.php");
-include_once("includes/funciones.php");
 include_once("juegos.php");
 ?>
 

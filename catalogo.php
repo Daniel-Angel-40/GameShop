@@ -1,4 +1,5 @@
 <?php
+require_once("includes/inicio.php");
 $plataforma = $_GET["plataforma"] ?? null;
 $genero = $_GET["genero"] ?? null;
 require_once("juegos.php");
