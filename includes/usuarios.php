@@ -25,7 +25,7 @@ function guardarUsuarios(array $usuarios): void {
 }
 
 function buscarUsuarioPorEmail(string $email): ?array {
-    $email = mb_strtolower(trim($email));
+    $email = trim(mb_strtolower($email));
 
     $usuarios = obtenerUsuarios();
 
@@ -58,5 +58,47 @@ function crearUsuario(string $nombre, string $email, string $password): array {
     guardarUsuarios($usuarios);
 
     return $usuario;
+}
+
+function validarRegistro(string $nombre, string $email, string $password, string $password2): array {
+
+    $errores = [];
+
+    if(strlen($nombre) < 2 || strlen($nombre) > 50){
+
+        $errores["nombre"] = "El nombre debe tener entre 2 y 50
+        caracteres.";
+    }
+
+    $email = trim($email);
+
+    if(!filter_var($email, FILTER_VALIDATE_EMAIL)){
+        $errores["email"] = "Escribe un email válido.";
+    }
+
+    if(buscarUsuarioPorEmail($email) !== null){
+        $errores["email"] = "Ya existe una cuenta con ese email.";
+    }
+
+    if(strlen($password) < 8){
+        $errores["password"] = "La contraseña debe tener al menos
+        8 caracteres.";
+    }
+
+    if(strlen($password) > 72){
+        $errores["password"] = "La contraseña no puede superar los
+        72 caracteres.";
+    }
+
+    if(!preg_match('/^(?=.*[A-Za-z])(?=.*\d).+$/', $password)){
+        $errores["password"] = "La contraseña debe tener al menos
+        una letra y un número.";
+    }
+
+    if($password !== $password2){
+        $errores["password2"] = "Las contraseñas no coinciden.";
+    }
+
+    return $errores;
 }
 ?>
