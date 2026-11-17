@@ -25,6 +25,38 @@ function guardarUsuarios(array $usuarios): void {
 }
 
 function buscarUsuarioPorEmail(string $email): ?array {
-    
+    $email = mb_strtolower(trim($email));
+
+    $usuarios = obtenerUsuarios();
+
+    foreach($usuarios as $usuario){
+        if($usuario["email"] === $email){
+            return $usuario;
+        }
+    }
+    return null;
+}
+
+function crearUsuario(string $nombre, string $email, string $password): array {
+
+    $usuarios = obtenerUsuarios();
+
+    if(empty($usuarios)){
+        $id = 1;
+    } else {
+    $id = max(array_column($usuarios, "id")) + 1;
+    }
+    $usuario = [
+        "id" => $id,
+        "nombre" => $nombre,
+        "email" => mb_strtolower($email),
+        "password" => password_hash($password, PASSWORD_DEFAULT),
+        "creado" => date('Y-m-d H:i:s')
+    ];
+
+    $usuarios[] = $usuario;
+    guardarUsuarios($usuarios);
+
+    return $usuario;
 }
 ?>
