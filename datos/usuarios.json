@@ -1,0 +1,16 @@
+[
+    {
+        "id": 1,
+        "nombre": "Daniel",
+        "email": "dawdwa@dawd.com",
+        "password": "$2y$10$dLPdhfRzcanKy9Iv7BJrkuD6F4KYlk1eRKI5xEkpMfRxuNcHz2AfS",
+        "creado": "2026-11-17 11:51:17"
+    },
+    {
+        "id": 2,
+        "nombre": "Daniel",
+        "email": "dawdwa@dawd.com",
+        "password": "$2y$10$6\/OWQIyfuj\/9MGXxeiRXuOayOh7\/EyvkuH6BMvrY5293ChFh42hoe",
+        "creado": "2026-11-17 11:51:22"
+    }
+]
