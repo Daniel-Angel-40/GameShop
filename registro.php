@@ -72,7 +72,7 @@ require_once("includes/header.php");
         <input
             type="password"
             autocomplete="new-password"
-            class="form-control"
+            class="form-control <?= isset($errores['password']) ? 'is-invalid' : '' ?>"
             name="password"
             id="password"
             placeholder="Contraseña"
@@ -91,6 +91,9 @@ require_once("includes/header.php");
             id="password2"
             placeholder="Repite la contraseña"
         />
+        <?php if(isset($errores['password2'])): ?>
+            <div class="inva;od-feedback"><?= htmlspecialchars($errores['password2']) ?></div>
+        <?php endif; ?>
     </div>
 
     <button
@@ -102,8 +105,6 @@ require_once("includes/header.php");
     
     
 </form>
-</body>
-</html>
 
 
 <?php require_once("includes/footer.php"); ?>
