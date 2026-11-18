@@ -16,4 +16,21 @@ function iniciarSesion(array $usuario): void {
 
     $_SESSION["usuario"] = $datos;
 }
+
+function cerrarSesion(): void{
+
+    $_SESSION = [];
+
+    $p = session_get_cookie_params();
+    setcookie(session_name(), '', [
+        'expires' => time() - 3000,
+        'path' => $p['path'],
+        'domain' => $p['domain'],
+        'secure' => $p['secure'],
+        'httponly' => $p['httponly'],
+        'samesite' => $p['samesite'] ?? 'Lax'
+    ]);
+
+    session_destroy();
+}
 ?>

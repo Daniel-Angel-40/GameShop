@@ -1,6 +1,7 @@
 <?php 
 require_once("config.php");
 require_once("includes/carrito.php");
+require_once("includes/inicio.php");
 ?>
 <!doctype html>
 <html lang="es">
@@ -53,8 +54,14 @@ require_once("includes/carrito.php");
                         <?php endif; ?>
                     </a>
                     <!-- Login / Usuario (UD3 en adelante) -->
-                    <span class="text-light small">Hola, Paco</span>
-                    <a href="login.php" class="btn btn-outline-secondary btn-sm">Salir</a>
+                     <?php if($usuario = usuarioActual()): ?>
+                    <span class="text-light small">Hola, <strong><?= htmlspecialchars($usuario["nombre"]) ?></strong></span>
+                    <form action="logout.php" method="post" class="m-0">
+                        <button type="submit" class="btn btn-sm btn-outline-light">Cerrar sesion</button>
+                    </form>
+                    <?php else: ?>
+                    <a href="login.php">Iniciar sesion</a> . <a href="registro.php">Crear cuenta</a>
+                    <?php endif; ?>
                 </div>
             </div>
         </div>
