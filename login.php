@@ -1,7 +1,24 @@
 <?php 
-    $titulo = "Login";
-    require_once("includes/header.php"); 
-  ?>
+declare(strict_types=1);
+$titulo = "Login";
+require_once("includes/header.php");
+require_once("includes/inicio.php"); 
+if($_SERVER['REQUEST_METHOD'] === "POST"){
+  $email = trim((string) ($_POST["email"] ?? ''));
+  $password = (string) ($_POST["password"] ?? '');
+  $usuario = buscarUsuarioPorEmail($email);
+
+  if($usuario !== null && password_verify($password, $usuario["password"])) {
+    iniciarSesion($usuario);
+    guardarMensaje("success", "Bienvenido/a, " . $usuario["nombre"] . ".");
+
+    header("Location: catalogo.php");
+    exit;
+  }
+  $error = "Email o contraseña incorrectos.";
+}
+
+?>
     <main class="container my-4">
       <div class="row justify-content-center">
         <div class="col-md-5 col-lg-4">
@@ -10,10 +27,10 @@
               <h2 class="h4 mb-4 text-center">Iniciar sesión</h2>
 
               <!-- Error general (email/contraseña incorrectos o CSRF) -->
-
-              <div class="alert alert-danger">email incorrecto</div>
-
-              <form method="POST" action="login.html" novalidate>
+              <?php if(!empty($error)): ?>
+              <div class="alert alert-danger"><?= $error ?></div>
+              <?php endif; $error = ""; ?>
+              <form method="POST" action="login.php">
                 <input type="hidden" name="csrf_token" value="" />
 
                 <!-- EMAIL -->
@@ -52,7 +69,7 @@
               <hr />
               <p class="text-center text-muted small mb-0">
                 ¿No tienes cuenta?
-                <a href="registro.html">Regístrate gratis</a>
+                <a href="registro.php">Regístrate gratis</a>
               </p>
             </div>
           </div>
