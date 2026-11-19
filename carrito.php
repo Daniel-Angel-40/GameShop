@@ -1,7 +1,7 @@
 <?php
 require_once("includes/inicio.php");
 require_once("includes/carrito.php");
-
+$titulo = "Carrito";
 if ($_SERVER["REQUEST_METHOD"] === "POST") {
   $id = intval($_POST["id"] ?? 0);
   $cantidad = intval($_POST["cantidad"] ?? 0);
@@ -42,26 +42,6 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
   exit;
 }
 ?>
-<!doctype html>
-<html lang="es">
-
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Inicio</title>
-  <!-- Incluimos Bootstrap-->
-  <link
-    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
-    rel="stylesheet"
-    integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB"
-    crossorigin="anonymous" />
-  <link
-    rel="stylesheet"
-    href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
-  <!-- CSS propio -->
-  <link rel="stylesheet" href="css/miestilo.css" />
-</head>
-
 <body>
   <?php 
     require_once("includes/header.php");
@@ -131,6 +111,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     $totales = totalesCarrito($lineas);
     ?>
 
+    <?php if(!empty($lineas)): ?>
     <div class="col-lg-4 ms-auto">
       <div class="card shadow-sm">
         <div class="card-body">
@@ -170,9 +151,19 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
             <span>IVA (21 %) incluido</span>
             <span><?= precio_formateado($totales['iva']) ?></span>
           </div>
+          <br>
+          <a
+            name="finalizar-compra"
+            id="finalizar-compra"
+            class="btn btn-success w-100 mt-3"
+            href="checkout.php"
+            role="button"
+            >Finalizar Compra</a
+          >
         </div>
       </div>
     </div>
+    <?php endif; ?>
 
     <?php if (!empty($_SESSION['carrito'])): ?>
       <form method="post" action="carrito.php">

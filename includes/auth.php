@@ -33,4 +33,12 @@ function cerrarSesion(): void{
 
     session_destroy();
 }
+
+function requerirLogin(string $paginaActual): void{
+    if(usuarioActual() === null){
+        guardarMensaje('warning', 'Inicia sesion antes para continuar.');
+        header('Location: login.php?volver='. urldecode($paginaActual));
+        exit;
+    }
+}
 ?>
