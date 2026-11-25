@@ -87,6 +87,7 @@ require_once("includes/header.php");
                 <td class="text-end"><?= precio_formateado($l['subtotal']) ?></td>
                 <td class="text-end"> <!-- Cambiar cantidad -->
                   <form method="post" action="carrito.php" class="d-flex gap-1">
+                    <?= campoCsrf() ?>
                     <input type="hidden" name="accion" value="actualizar">
                     <input type="hidden" name="id" value="<?= $l['id'] ?>">
                     <input type="number" name="cantidad" value="<?= $l['cantidad'] ?>"
