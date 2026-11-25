@@ -54,7 +54,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     ?>
     <?php if ($mensaje): ?>
       <div class="alert alert-<?= $mensaje['tipo'] ?>">
-        <?= htmlspecialchars($mensaje['texto']) ?>
+        <?= e($mensaje['texto']) ?>
       </div>
     <?php endif; ?>
 
@@ -82,7 +82,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
           <tbody>
             <?php foreach ($lineas as $l): ?>
               <tr>
-                <td><?= htmlspecialchars($l['producto']) ?></td>
+                <td><?= e($l['producto']) ?></td>
                 <td class="text-end"><?= precio_formateado($l['unitario']) ?></td>
                 <td class="text-center"><?= $l['cantidad'] ?></td>
                 <td class="text-end"><?= precio_formateado($l['subtotal']) ?></td>

@@ -47,7 +47,7 @@ include_once("includes/header.php");
             <div class="fs-2">%s</div>
             <small class="text-muted">%s</small>
           </a>
-        </div>', htmlspecialchars($plataforma["icono"]), htmlspecialchars($plataforma["nombre"]));
+        </div>', e($plataforma["icono"]), e($plataforma["nombre"]));
     }
     ?>
   </div>
@@ -79,7 +79,7 @@ include_once("includes/header.php");
         <!-- Imagen / emoji del juego -->
         <div
           class="card-img-top bg-light d-flex align-items-center justify-content-center fs-1 position-relative"
-          style="height: 120px">' . htmlspecialchars($valor['emoji']) .
+          style="height: 120px">' . e($valor['emoji']) .
 
         '<!-- Badge de plataforma (esquina superior izquierda) -->
           ');
@@ -104,19 +104,19 @@ include_once("includes/header.php");
         <!-- Cuerpo de la card -->
         <div class="card-body d-flex flex-column">
           <h6 class="card-title mb-1">
-            ' . htmlspecialchars(($valor['titulo'])) . '
+            ' . e(($valor['titulo'])) . '
           </h6>
           <small class="text-muted">
-           ' . htmlspecialchars($valor['genero']) . '
+           ' . e($valor['genero']) . '
           </small>
-          <small class="d-block">'.htmlspecialchars(estadoStock($valor['stock'])).'</small>
+          <small class="d-block">'.e(estadoStock($valor['stock'])).'</small>
           <!-- Precio -->
           <div
             class="mt-auto pt-3 d-flex justify-content-between align-items-center">
             <div>
-              <span class="fw-semibold text-primary fs-6">' . htmlspecialchars(precio_formateado($valor['precio'])) . '</span>');
+              <span class="fw-semibold text-primary fs-6">' . e(precio_formateado($valor['precio'])) . '</span>');
       if ($valor['precio_antes'] != null) {
-        print('<small class="text-muted text-decoration-line-through ms-1">' . htmlspecialchars(precio_formateado($valor['precio_antes'])) .
+        print('<small class="text-muted text-decoration-line-through ms-1">' . e(precio_formateado($valor['precio_antes'])) .
           '</small>');
       }
 

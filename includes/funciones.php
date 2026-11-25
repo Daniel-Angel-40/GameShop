@@ -109,4 +109,7 @@ function buscarProducto(array $productos, int $id): ?array {
     return null;
 }
 
+function e(string $texto): string{
+  return htmlspecialchars($texto, ENT_QUOTES, 'UTF-8');
+}
 ?>

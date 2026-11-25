@@ -35,7 +35,7 @@ require_once("includes/header.php");
               <?php endif; $error = ""; ?>
               <form method="POST" action="login.php">
                 <?= campoCsrf() ?>
-                <input type="hidden" name="volver" value="<?= htmlspecialchars($volver)?>">
+                <input type="hidden" name="volver" value="<?= e($volver)?>">
                 <div class="mb-3">
                   <label for="email" class="form-label">Email</label>
                   <input
@@ -43,7 +43,7 @@ require_once("includes/header.php");
                     id="email"
                     name="email"
                     class="form-control"
-                    value="<?= htmlspecialchars($email ?? '') ?>"
+                    value="<?= e($email ?? '') ?>"
                     autocomplete="email"
                     autofocus
                     required

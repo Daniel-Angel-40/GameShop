@@ -38,7 +38,7 @@ require_once("includes/header.php");
             class="form-control <?= isset($errores['nombre']) ? 'is-invalid' : '' ?>"
             name="nombre"
             id="nombre"
-            value="<?= htmlspecialchars($datos['nombre']) ?>"
+            value="<?= e($datos['nombre']) ?>"
             aria-describedby="nameHelpId"
             placeholder="Nombre"
         />
@@ -46,7 +46,7 @@ require_once("includes/header.php");
             >Introduce tu nombre</small
         >
         <?php if (isset($errores['nombre'])): ?>
-            <div class="invalid-feedback"><?= htmlspecialchars($errores['nombre']) ?></div>
+            <div class="invalid-feedback"><?= e($errores['nombre']) ?></div>
         <?php endif; ?>
     </div>
     <div class="mb-3">
@@ -56,7 +56,7 @@ require_once("includes/header.php");
             class="form-control <?= isset($errores['email']) ? 'is-invalid' : '' ?>"
             name="email"
             id="email"
-            value="<?= htmlspecialchars($datos['email']) ?>"
+            value="<?= e($datos['email']) ?>"
             aria-describedby="emailHelpId"
             placeholder="abc@mail.com"
         />
@@ -64,7 +64,7 @@ require_once("includes/header.php");
             >Introduce tu correo electronico</small
         >
         <?php if (isset($errores['email'])): ?>
-            <div class="invalid-feedback"><?= htmlspecialchars($errores['email']) ?></div>
+            <div class="invalid-feedback"><?= e($errores['email']) ?></div>
         <?php endif; ?>
     </div>
 
@@ -79,7 +79,7 @@ require_once("includes/header.php");
             placeholder="Contraseña"
         />
         <?php if (isset($errores['password'])): ?>
-            <div class="invalid-feedback"><?= htmlspecialchars($errores['password']) ?></div>
+            <div class="invalid-feedback"><?= e($errores['password']) ?></div>
         <?php endif; ?>
     </div>
     <div class="mb-3">
@@ -93,7 +93,7 @@ require_once("includes/header.php");
             placeholder="Repite la contraseña"
         />
         <?php if(isset($errores['password2'])): ?>
-            <div class="inva;od-feedback"><?= htmlspecialchars($errores['password2']) ?></div>
+            <div class="inva;od-feedback"><?= e($errores['password2']) ?></div>
         <?php endif; ?>
     </div>
 

@@ -79,11 +79,11 @@ require_once("includes/header.php");
                 class="form-control <?= isset($errores["nombre"]) ? 'is-invalid' : '' ?>"
                 name="nombre"
                 id="nombre"
-                value="<?= htmlspecialchars($envio["nombre"]) ?>"
+                value="<?= e($envio["nombre"]) ?>"
                 placeholder="Tu nombre"
                 style="width: 550px;"
             />
-            <div class="invalid-feedback"><?= htmlspecialchars($errores["nombre"] ?? '') ?></div>
+            <div class="invalid-feedback"><?= e($errores["nombre"] ?? '') ?></div>
         </div>
         <div class="mb-3">
             <label for="direccion" class="form-label">Direccion</label>
@@ -92,10 +92,10 @@ require_once("includes/header.php");
                 class="form-control <?= isset($errores["direccion"]) ? 'is-invalid' : '' ?>"
                 name="direccion"
                 id="direccion"
-                value="<?= htmlspecialchars($envio["direccion"]) ?>"
+                value="<?= e($envio["direccion"]) ?>"
                 placeholder="Tu direccion"
             />
-            <div class="invalid-feedback"><?= htmlspecialchars($errores["direccion"] ?? '') ?></div>
+            <div class="invalid-feedback"><?= e($errores["direccion"] ?? '') ?></div>
         </div>
         <div class="mb-3">
             <label for="cp" class="form-label">Codigo Postal</label>
@@ -104,10 +104,10 @@ require_once("includes/header.php");
                 class="form-control <?= isset($errores['cp']) ? 'is-invalid' : '' ?>"
                 name="cp"
                 id="cp"
-                value="<?= htmlspecialchars($envio["cp"]) ?>"
+                value="<?= e($envio["cp"]) ?>"
                 placeholder="Tu codigo postal"
             />
-            <div class="invalid-feedback"><?= htmlspecialchars($errores['cp'] ?? '') ?></div>
+            <div class="invalid-feedback"><?= e($errores['cp'] ?? '') ?></div>
         </div>
         <div class="mb-3">
             <label for="ciudad" class="form-label">Ciudad</label>
@@ -116,13 +116,13 @@ require_once("includes/header.php");
                 class="form-control <?= isset($errores['ciudad']) ? 'is-invalid' : '' ?>"
                 name="ciudad"
                 id="ciudad"
-                value="<?= htmlspecialchars($envio["ciudad"]) ?>"
+                value="<?= e($envio["ciudad"]) ?>"
                 placeholder="Tu ciudad"
             />
-            <div class="invalid-feedback"><?= htmlspecialchars($errores['ciudad'] ?? '') ?></div>
+            <div class="invalid-feedback"><?= e($errores['ciudad'] ?? '') ?></div>
         </div>
         <button type="submit" class="btn btn-primary">
-                Confirmar pedido · <?= htmlspecialchars(precio_formateado($totales["total"]) )?> 
+                Confirmar pedido · <?= e(precio_formateado($totales["total"]) )?> 
             </button>
     </form>
 
@@ -133,7 +133,7 @@ require_once("includes/header.php");
 
             <?php foreach ($lineas as $l): ?>
                 <div class="d-flex justify-content-between">
-                    <span><?= $l['cantidad'] ?> × <?= htmlspecialchars($l['producto']) ?></span>
+                    <span><?= $l['cantidad'] ?> × <?= e($l['producto']) ?></span>
                     <span><?= precio_formateado($l['subtotal']) ?></span>
                 </div>
             <?php endforeach; ?>

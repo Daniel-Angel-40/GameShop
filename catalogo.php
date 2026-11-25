@@ -246,7 +246,7 @@ $resultados = array_filter($productos, function($p) use ($plataforma, $genero) {
             <div class="card-img-top bg-light d-flex align-items-center
                           justify-content-center fs-1 position-relative"
                  style="height:110px">
-                '.htmlspecialchars($valor['emoji']));
+                '.e($valor['emoji']));
                 
                 badge_plataformas($valor["plataforma"]);
                 print('</div>
@@ -265,7 +265,7 @@ $resultados = array_filter($productos, function($p) use ($plataforma, $genero) {
                 <div class="mt-auto pt-3 d-flex justify-content-between align-items-center">
                     <div>
                         <span class="fw-semibold text-primary">
-                            '.htmlspecialchars(precio_formateado($valor["precio"])).'
+                            '.precio_formateado($valor["precio"]).'
                         </span>
                         
                     </div>

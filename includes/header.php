@@ -55,7 +55,7 @@ require_once("includes/inicio.php");
                     </a>
                     <!-- Login / Usuario (UD3 en adelante) -->
                      <?php if($usuario = usuarioActual()): ?>
-                    <span class="text-light small">Hola, <strong><?= htmlspecialchars($usuario["nombre"]) ?></strong></span>
+                    <span class="text-light small">Hola, <strong><?= e($usuario["nombre"]) ?></strong></span>
                     <form action="logout.php" method="post" class="m-0">
                         <?= campoCsrf() ?>
                         <button type="submit" class="btn btn-sm btn-outline-light">Cerrar sesion</button>
@@ -70,8 +70,8 @@ require_once("includes/inicio.php");
     <main class="container my-4">
     <?php if ($mensaje = leerMensaje()): ?>
   <div class="container mt-3">
-    <div class="alert alert-<?= htmlspecialchars($mensaje['tipo']) ?>">
-      <?= htmlspecialchars($mensaje['texto']) ?>
+    <div class="alert alert-<?= e($mensaje['tipo']) ?>">
+      <?= e($mensaje['texto']) ?>
     </div>
   </div>
 <?php endif; ?>

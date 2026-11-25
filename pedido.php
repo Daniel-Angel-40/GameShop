@@ -23,9 +23,9 @@ require_once("includes/header.php");
 <div class="text-center py-4">
     <div class="display-4 mb-2">✅</div>
     <h1 class="h3">¡Gracias por tu compra, <?=
-                                            htmlspecialchars($pedido['envio']['nombre']) ?>!</h1>
+                                            e($pedido['envio']['nombre']) ?>!</h1>
     <p class="lead mb-1">Número de pedido: <strong><?=
-                                                    htmlspecialchars($pedido['numero']) ?></strong></p>
+                                                    e($pedido['numero']) ?></strong></p>
     <p class="text-muted">Guárdalo para cualquier consulta.</p>
 </div>
 
@@ -39,7 +39,7 @@ require_once("includes/header.php");
                     <?php foreach ($pedido['lineas'] as $l): ?>
                         <li class="d-flex justify-content-between">
                             <span><?= $l['cantidad'] ?> × <?=
-                                                            htmlspecialchars($l['producto']) ?></span>
+                                                            e($l['producto']) ?></span>
                             <span><?= precio_formateado($l['subtotal'])
                                     ?></span>
                         </li>
@@ -52,10 +52,10 @@ require_once("includes/header.php");
                 <h2 class="h6 text-uppercase text-muted mt-4">Lo
                     enviaremos a</h2>
                 <address class="mb-0">
-                    <?= htmlspecialchars($pedido['envio']['nombre']) ?><br>
-                    <?= htmlspecialchars($pedido['envio']['direccion']) ?><br>
-                    <?= htmlspecialchars($pedido['envio']['cp']) ?> <?=
-                                                        htmlspecialchars($pedido['envio']['ciudad']) ?>
+                    <?= e($pedido['envio']['nombre']) ?><br>
+                    <?= e($pedido['envio']['direccion']) ?><br>
+                    <?= e($pedido['envio']['cp']) ?> <?=
+                                                        e($pedido['envio']['ciudad']) ?>
                 </address>
             </div>
         </div>
