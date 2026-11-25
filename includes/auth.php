@@ -41,4 +41,16 @@ function requerirLogin(string $paginaActual): void{
         exit;
     }
 }
+
+function destinoSeguro(string $volver): string{
+
+    return in_array($volver, PAGINAS_VOLVER, true) ? $volver : 'catalogo.php';
+}
+
+function requerirInvitado(): void{
+    if(usuarioActual() !== null){
+        header("Location: catalogo.php");
+        exit;
+    }
+}
 ?>

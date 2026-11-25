@@ -3,6 +3,9 @@ declare(strict_types=1);
 $titulo = "Login";
 require_once("includes/header.php");
 require_once("includes/inicio.php"); 
+requerirInvitado();
+$volver = destinoSeguro((string) ($_GET["volver"] ?? $_POST["volver"] ?? ''));
+
 if($_SERVER['REQUEST_METHOD'] === "POST"){
   $email = trim((string) ($_POST["email"] ?? ''));
   $password = (string) ($_POST["password"] ?? '');
@@ -12,7 +15,7 @@ if($_SERVER['REQUEST_METHOD'] === "POST"){
     iniciarSesion($usuario);
     guardarMensaje("success", "Bienvenido/a, " . $usuario["nombre"] . ".");
 
-    header("Location: catalogo.php");
+    header("Location:" . $volver);
     exit;
   }
   $error = "Email o contraseña incorrectos.";
@@ -26,14 +29,13 @@ if($_SERVER['REQUEST_METHOD'] === "POST"){
             <div class="card-body p-4">
               <h2 class="h4 mb-4 text-center">Iniciar sesión</h2>
 
-              <!-- Error general (email/contraseña incorrectos o CSRF) -->
               <?php if(!empty($error)): ?>
               <div class="alert alert-danger"><?= $error ?></div>
               <?php endif; $error = ""; ?>
               <form method="POST" action="login.php">
+                <input type="hidden" name="volver" value="<?= htmlspecialchars($volver)?>">
                 <input type="hidden" name="csrf_token" value="" />
 
-                <!-- EMAIL -->
                 <div class="mb-3">
                   <label for="email" class="form-label">Email</label>
                   <input
@@ -48,7 +50,6 @@ if($_SERVER['REQUEST_METHOD'] === "POST"){
                   />
                 </div>
 
-                <!-- CONTRASEÑA -->
                 <div class="mb-4">
                   <label for="password" class="form-label">Contraseña</label>
                   <input
@@ -76,5 +77,4 @@ if($_SERVER['REQUEST_METHOD'] === "POST"){
         </div>
       </div>
     </main>
-    <!-- 5.- Sección Footer-->
 <?php require_once("includes/footer.php"); ?>

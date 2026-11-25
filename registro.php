@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 require_once("includes/inicio.php");
-
+requerirInvitado();
 $errores = [];
 
 $datos = ["nombre" => "", "email" => ""];
