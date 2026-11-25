@@ -7,7 +7,7 @@ $errores = [];
 $datos = ["nombre" => "", "email" => ""];
 
 if($_SERVER["REQUEST_METHOD"] === "POST"){
-
+    exigirCsrf("registro.php");
     $datos["nombre"] = trim((string) ($_POST["nombre"] ?? ""));
     $datos["email"] = trim((string) ($_POST["email"] ?? ""));
     $password = (string) ($_POST["password"] ?? "");
@@ -30,6 +30,7 @@ require_once("includes/header.php");
 
     
 <form action="registro.php" method="post">
+    <?= campoCsrf() ?>
     <div class="mb-3">
         <label for="nombre" class="form-label">Nombre</label>
         <input

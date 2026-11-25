@@ -220,12 +220,7 @@ $resultados = array_filter($productos, function($p) use ($plataforma, $genero) {
             <option value="4">Mejor valorados</option>
         </select>
     </div>
-    <div class="d-flex gap-2 flex-wrap mb-3">
-            <a href="#"
-               class="badge text-bg-primary text-decoration-none">
-                &nsbp; ×
-            </a>
-    </div>
+
 
     <!-- GRID DE PRODUCTOS -->
     <?php
@@ -275,6 +270,7 @@ $resultados = array_filter($productos, function($p) use ($plataforma, $genero) {
                         
                     </div>
                     <form action="carrito.php" method="post">
+                    '.campoCsrf().'
                     <input type="hidden" name="id" value="'.$valor["id"].'">
                     <input type="hidden" name="cantidad" value="1">
                     <button type="submit" name="accion" value="agregar" class="'.$noDisponible.'">+ Carrito</button>

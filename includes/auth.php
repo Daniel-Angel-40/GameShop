@@ -7,7 +7,7 @@ function usuarioActual(): ?array {
 function iniciarSesion(array $usuario): void {
     
     session_regenerate_id(true);
-
+    renovarCsrf();
     $datos = [
         "id" => $usuario["id"],
         "nombre" => $usuario["nombre"],

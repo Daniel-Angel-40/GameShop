@@ -1,12 +1,13 @@
 <?php 
 declare(strict_types=1);
 $titulo = "Login";
-require_once("includes/header.php");
+
 require_once("includes/inicio.php"); 
 requerirInvitado();
 $volver = destinoSeguro((string) ($_GET["volver"] ?? $_POST["volver"] ?? ''));
 
 if($_SERVER['REQUEST_METHOD'] === "POST"){
+  exigirCsrf("login.php?volver=". urlencode($volver));
   $email = trim((string) ($_POST["email"] ?? ''));
   $password = (string) ($_POST["password"] ?? '');
   $usuario = buscarUsuarioPorEmail($email);
@@ -15,12 +16,12 @@ if($_SERVER['REQUEST_METHOD'] === "POST"){
     iniciarSesion($usuario);
     guardarMensaje("success", "Bienvenido/a, " . $usuario["nombre"] . ".");
 
-    header("Location:" . $volver);
+    header("Location: " . $volver);
     exit;
   }
   $error = "Email o contraseña incorrectos.";
 }
-
+require_once("includes/header.php");
 ?>
     <main class="container my-4">
       <div class="row justify-content-center">
@@ -33,9 +34,8 @@ if($_SERVER['REQUEST_METHOD'] === "POST"){
               <div class="alert alert-danger"><?= $error ?></div>
               <?php endif; $error = ""; ?>
               <form method="POST" action="login.php">
+                <?= campoCsrf() ?>
                 <input type="hidden" name="volver" value="<?= htmlspecialchars($volver)?>">
-                <input type="hidden" name="csrf_token" value="" />
-
                 <div class="mb-3">
                   <label for="email" class="form-label">Email</label>
                   <input
@@ -43,7 +43,7 @@ if($_SERVER['REQUEST_METHOD'] === "POST"){
                     id="email"
                     name="email"
                     class="form-control"
-                    value=""
+                    value="<?= htmlspecialchars($email ?? '') ?>"
                     autocomplete="email"
                     autofocus
                     required

@@ -3,6 +3,7 @@ require_once("includes/inicio.php");
 require_once("includes/carrito.php");
 $titulo = "Carrito";
 if ($_SERVER["REQUEST_METHOD"] === "POST") {
+  exigirCsrf("carrito.php");
   $id = intval($_POST["id"] ?? 0);
   $cantidad = intval($_POST["cantidad"] ?? 0);
   $accion = $_POST["accion"] ?? null;
@@ -95,6 +96,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
                   </form>
                   <!-- Eliminar -->
                   <form method="post" action="carrito.php">
+                    <?= campoCsrf() ?>
                     <input type="hidden" name="accion" value="eliminar">
                     <input type="hidden" name="id" value="<?= $l['id'] ?>">
                     <button type="submit" class="btn btn-sm btn-outlinedanger">🗑</button>
@@ -167,6 +169,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
     <?php if (!empty($_SESSION['carrito'])): ?>
       <form method="post" action="carrito.php">
+        <?= campoCsrf() ?>
         <input type="hidden" name="accion" value="vaciar">
         <button type="submit" class="btn btn-sm btn-outlinedanger">Vaciar Carrito</button>
       </form>

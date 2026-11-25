@@ -25,6 +25,8 @@ $envio = [
 
 if($_SERVER["REQUEST_METHOD"] === "POST"){
 
+    exigirCsrf("checkout.php");
+
     foreach(array_keys($envio) as $campo){
         $envio[$campo] = trim((string) ($_POST[$campo] ?? ''));
     }
@@ -69,6 +71,7 @@ require_once("includes/header.php");
 
 <div style="display: flex; justify-content: space-between;">
     <form action="checkout.php" method="post">
+        <?= campoCsrf() ?>
         <div class="mb-3">
             <label for="nombre" class="form-label">Nombre</label>
             <input

@@ -57,6 +57,7 @@ require_once("includes/inicio.php");
                      <?php if($usuario = usuarioActual()): ?>
                     <span class="text-light small">Hola, <strong><?= htmlspecialchars($usuario["nombre"]) ?></strong></span>
                     <form action="logout.php" method="post" class="m-0">
+                        <?= campoCsrf() ?>
                         <button type="submit" class="btn btn-sm btn-outline-light">Cerrar sesion</button>
                     </form>
                     <?php else: ?>
@@ -67,3 +68,10 @@ require_once("includes/inicio.php");
         </div>
     </nav>
     <main class="container my-4">
+    <?php if ($mensaje = leerMensaje()): ?>
+  <div class="container mt-3">
+    <div class="alert alert-<?= htmlspecialchars($mensaje['tipo']) ?>">
+      <?= htmlspecialchars($mensaje['texto']) ?>
+    </div>
+  </div>
+<?php endif; ?>
