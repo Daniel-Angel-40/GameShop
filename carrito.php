@@ -1,6 +1,8 @@
 <?php
+declare(strict_types=1);
 require_once("includes/inicio.php");
 require_once("includes/carrito.php");
+requerirLogin('checkout.php');
 $titulo = "Carrito";
 if ($_SERVER["REQUEST_METHOD"] === "POST") {
   exigirCsrf("carrito.php");
@@ -42,11 +44,8 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
   header("Location: carrito.php");
   exit;
 }
+require_once("includes/header.php");
 ?>
-<body>
-  <?php 
-    require_once("includes/header.php");
-  ?>
  
   <main class="container my-4">
     <?php

@@ -1,4 +1,5 @@
 <?php
+declare(strict_types=1);
 require_once("includes/inicio.php");
 $plataforma = $_GET["plataforma"] ?? null;
 $genero = $_GET["genero"] ?? null;

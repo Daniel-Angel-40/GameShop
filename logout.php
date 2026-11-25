@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 require_once("includes/inicio.php");
-
+requerirLogin("checkout.php");
 if($_SERVER['REQUEST_METHOD'] !== "POST") {
     exigirCsrf("catalogo.php");
     header("Location: catalogo.php");
