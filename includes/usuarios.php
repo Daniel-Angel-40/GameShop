@@ -101,4 +101,19 @@ function validarRegistro(string $nombre, string $email, string $password, string
 
     return $errores;
 }
+
+function actualizarHash(array $usuario, string $passwordUsuario): void{
+
+    $datos = json_decode(file_get_contents(ARCHIVO_USUARIOS), true) ?: [];
+
+    foreach($datos as &$u) {
+        if($u["email"] === $usuario["email"]){
+            $u["password"] = password_hash($passwordUsuario, PASSWORD_DEFAULT);
+            break;
+        }
+    }
+    unset($u);
+
+    file_put_contents(ARCHIVO_USUARIOS, json_encode($datos, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE), LOCK_EX);
+}
 ?>

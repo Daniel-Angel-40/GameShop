@@ -6,6 +6,8 @@ require_once("includes/inicio.php");
 requerirInvitado();
 $volver = destinoSeguro((string) ($_GET["volver"] ?? $_POST["volver"] ?? ''));
 
+$email = (string) ($_COOKIE["recordarEmail"] ?? '');
+
 if($_SERVER['REQUEST_METHOD'] === "POST"){
   exigirCsrf("login.php?volver=". urlencode($volver));
   $email = trim((string) ($_POST["email"] ?? ''));
@@ -14,8 +16,14 @@ if($_SERVER['REQUEST_METHOD'] === "POST"){
 
   if($usuario !== null && password_verify($password, $usuario["password"])) {
     iniciarSesion($usuario);
+    actualizarHash($usuario, $password);
     guardarMensaje("success", "Bienvenido/a, " . $usuario["nombre"] . ".");
-
+    setcookie("recordarEmail", $email,[
+      'expires' => time() + 30 * 24 * 60 * 60,
+      'path' => '/',
+      'httponly' => true,
+      'samesite' => 'Lax'
+    ]);
     header("Location: " . $volver);
     exit;
   }
@@ -35,7 +43,7 @@ require_once("includes/header.php");
               <?php endif; $error = ""; ?>
               <form method="POST" action="login.php">
                 <?= campoCsrf() ?>
-                <input type="hidden" name="volver" value="<?= e($volver)?>">
+                <input type="hidden" name="volver" value="<?= e($volver) ?>">
                 <div class="mb-3">
                   <label for="email" class="form-label">Email</label>
                   <input
