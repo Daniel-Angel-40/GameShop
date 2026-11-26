@@ -116,4 +116,70 @@ function actualizarHash(array $usuario, string $passwordUsuario): void{
 
     file_put_contents(ARCHIVO_USUARIOS, json_encode($datos, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE), LOCK_EX);
 }
+
+function cambiarNombre($usuario, $nombreNuevo): bool{
+
+    $nombreNuevo = trim($nombreNuevo);
+
+    if(strlen($nombreNuevo) < 2 || strlen($nombreNuevo) > 50){
+        return false;
+    }
+
+    $datos = json_decode(file_get_contents(ARCHIVO_USUARIOS), true) ?: [];
+
+    if(strlen($nombreNuevo) > 2 && strlen($nombreNuevo) < 50){
+        foreach($datos as &$u){
+            if($u["email"] === $usuario["email"]){
+                $u["nombre"] = $nombreNuevo;
+                break;
+            }
+        }
+    }
+    unset($u);
+
+    file_put_contents(ARCHIVO_USUARIOS, json_encode($datos, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE), LOCK_EX);
+    return true;
+}
+
+function cambiarContrasenya($usuario, $oldPassword, $newPassword): bool {
+
+    if(strlen($newPassword) < 8){
+        return false;
+    }
+
+    if(strlen($newPassword) > 72){
+        return false;
+    }
+
+    if(!preg_match('/^(?=.*[A-Za-z])(?=.*\d).+$/', $newPassword)){
+        return false;
+    }
+
+    $datos = json_decode(file_get_contents(ARCHIVO_USUARIOS), true) ?: [];
+    $cambiada = false;
+
+    foreach($datos as &$u){
+        if($u["email"] === $usuario["email"]){
+
+            if(!password_verify($oldPassword, $u["password"])){
+                break;
+            }
+            $u["password"] = password_hash($newPassword, PASSWORD_DEFAULT);
+            $cambiada = true;
+            break;
+        }
+    }
+    unset($u);
+
+    if(!$cambiada){
+        return false;
+    }
+
+    file_put_contents(
+        ARCHIVO_USUARIOS,
+        json_encode($datos, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE),
+        LOCK_EX
+    );
+    return true;
+}
 ?>

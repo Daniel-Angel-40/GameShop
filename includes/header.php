@@ -56,6 +56,7 @@ require_once("includes/inicio.php");
                     <!-- Login / Usuario (UD3 en adelante) -->
                      <?php if($usuario = usuarioActual()): ?>
                     <span class="text-light small">Hola, <strong><?= e($usuario["nombre"]) ?></strong></span>
+                    <a class="btn btn-sm btn-outline-light" href="perfil.php">Perfil</a>
                     <form action="logout.php" method="post" class="m-0">
                         <?= campoCsrf() ?>
                         <button type="submit" class="btn btn-sm btn-outline-light">Cerrar sesion</button>
