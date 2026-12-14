@@ -40,7 +40,7 @@ function lineasCarrito(): array{
         }
     $lineas[] = [
         'id' => $id,
-        'producto' => $p['titulo'],
+        'producto' => $p['nombre'],
         'cantidad' => $cantidad,
         'unitario' => $p['precio'],
         'subtotal' => $p['precio'] * $cantidad

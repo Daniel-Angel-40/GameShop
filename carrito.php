@@ -10,7 +10,8 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
   $cantidad = intval($_POST["cantidad"] ?? 0);
   $accion = $_POST["accion"] ?? null;
 
-  $producto = obtenerProductos();
+  $producto = $id === false ? null : buscarProducto($id);
+  $lineas = lineasCarrito();
 
   switch ($accion) {
     case "agregar":
