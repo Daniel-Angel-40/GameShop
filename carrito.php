@@ -10,7 +10,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
   $cantidad = intval($_POST["cantidad"] ?? 0);
   $accion = $_POST["accion"] ?? null;
 
-  $producto = buscarProducto($productos, $id);
+  $producto = obtenerProductos();
 
   switch ($accion) {
     case "agregar":
@@ -59,7 +59,7 @@ require_once("includes/header.php");
 
 
 
-    <?php $lineas = lineasCarrito($productos); ?>
+    <?php $lineas = lineasCarrito(); ?>
 
     <?php if (empty($lineas)): ?>
       <div class="text-center py-5">

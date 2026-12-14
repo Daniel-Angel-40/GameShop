@@ -99,16 +99,6 @@ function calcularPorcentaje(float $precio, float $precio_antes): float
 
 }
 
-function buscarProducto(array $productos, int $id): ?array {
-
-  foreach($productos as $p){
-    if($p["id"] === $id){
-      return $p;
-    } 
-  }
-    return null;
-}
-
 function e(string $texto): string{
   return htmlspecialchars($texto, ENT_QUOTES, 'UTF-8');
 }

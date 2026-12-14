@@ -5,7 +5,7 @@ require_once("includes/carrito.php");
 
 requerirLogin("checkout.php");
 
-$lineas = lineasCarrito($productos);
+$lineas = lineasCarrito();
 $totales = totalesCarrito($lineas);
 
 if(empty($lineas)) {

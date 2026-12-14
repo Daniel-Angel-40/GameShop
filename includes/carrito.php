@@ -30,11 +30,11 @@ function leerMensaje(): ?array{
     return $mensaje;
 }
 
-function lineasCarrito(array $productos): array{
+function lineasCarrito(): array{
     $lineas = [];
 
     foreach(obtenerCarrito() as $id => $cantidad){
-        $p = buscarProducto($productos, $id);
+        $p = buscarProducto((int) $id);
         if($p === null){
             continue;
         }

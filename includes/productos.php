@@ -29,4 +29,13 @@ function filaAProducto(array $fila): array {
         'destacado' => (bool) $fila['destacado']
     ];
 }
+
+function buscarProducto(int $id): ?array {
+
+    $stmt = db()->prepare('SELECT ' . COLUMNAS_PRODUCTO . ' FROM productos WHERE id = :id');
+    $stmt->execute([':id' => $id]);
+    $fila = $stmt->fetch();
+
+    return $fila === false ? null : filaAProducto($fila);
+}
 ?>

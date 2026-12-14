@@ -12,5 +12,12 @@
         "email": "dawdwa@dawd.com",
         "password": "$2y$10$6\/OWQIyfuj\/9MGXxeiRXuOayOh7\/EyvkuH6BMvrY5293ChFh42hoe",
         "creado": "2026-11-17 11:51:22"
+    },
+    {
+        "id": 3,
+        "nombre": "Daniel",
+        "email": "daniel@email.com",
+        "password": "$2y$10$hfrBq0NOgYO5lx\/y1A2fiOQKdgSIBuYdAYRIcjGtezy9B8aJnDhnO",
+        "creado": "2026-12-14 12:06:12"
     }
 ]
