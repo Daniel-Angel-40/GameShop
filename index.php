@@ -168,7 +168,7 @@ include_once("includes/header.php");
         <small class="text-muted">Accede a tus pedidos, lista de deseos y ofertas
           exclusivas.</small>
       </div>
-      <a href="#" class="btn btn-primary">Crear cuenta gratis</a>
+      <a href="registro.php" class="btn btn-primary">Crear cuenta gratis</a>
     </div>
   </div>
   </main>
