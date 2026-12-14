@@ -1,6 +1,7 @@
 <?php
 declare(strict_types=1);
 require_once("includes/inicio.php");
+$productos = obtenerProductos();
 $plataforma = $_GET["plataforma"] ?? null;
 $genero = $_GET["genero"] ?? null;
 require_once("includes/funciones.php");
@@ -254,7 +255,7 @@ $resultados = array_filter($productos, function($p) use ($plataforma, $genero) {
             
             <div class="card-body d-flex flex-column">
                 <h6 class="card-title mb-1">
-                    '.$valor["titulo"].'
+                    '.$valor["nombre"].'
                 </h6>
                 <!-- Estrellas de valoración -->
                 <div class="text-warning small mb-1">
