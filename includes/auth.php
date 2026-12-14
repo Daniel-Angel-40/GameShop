@@ -11,7 +11,8 @@ function iniciarSesion(array $usuario): void {
     $datos = [
         "id" => $usuario["id"],
         "nombre" => $usuario["nombre"],
-        "email" => $usuario["email"]
+        "email" => $usuario["email"],
+        "rol" => $usuario["rol"]
     ];
 
     $_SESSION["usuario"] = $datos;

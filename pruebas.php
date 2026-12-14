@@ -11,5 +11,10 @@ assert(is_int($productos[0]['stock']));
 assert(buscarProducto(5)['nombre'] === "Baldur's Gate 3");
 assert(buscarProducto(5)['precio'] === 49.99);
 assert(buscarProducto(999) === null);
-
+assert(buscarUsuarioPorEmail('ADMIN@gameshop.es')['rol'] === 'admin');
+assert(buscarUsuarioPorEmail('nadie@test.es') === null);
+assert(password_verify('Admin1234',
+buscarUsuarioPorEmail('admin@gameshop.es')['password']));
+assert(isset(validarRegistro('Otro', 'admin@gameshop.es', 'secreto123',
+'secreto123')['email']));
 ?>

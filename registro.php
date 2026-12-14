@@ -1,4 +1,5 @@
 <?php
+
 declare(strict_types=1);
 require_once("includes/inicio.php");
 requerirInvitado();
@@ -6,7 +7,7 @@ $errores = [];
 
 $datos = ["nombre" => "", "email" => ""];
 
-if($_SERVER["REQUEST_METHOD"] === "POST"){
+if ($_SERVER["REQUEST_METHOD"] === "POST") {
     exigirCsrf("registro.php");
     $datos["nombre"] = trim((string) ($_POST["nombre"] ?? ""));
     $datos["email"] = trim((string) ($_POST["email"] ?? ""));
@@ -16,19 +17,26 @@ if($_SERVER["REQUEST_METHOD"] === "POST"){
     $errores = validarRegistro($datos["nombre"], $datos["email"], $password, $password2);
 
     if (empty($errores)) {
-        
-        crearUsuario($datos["nombre"], $datos["email"], $password);
-        $_SESSION["exito"] = "¡Usuario creado con exito!";
-        header("Location: login.php");
-        exit;
-    }   
+
+        try {
+            crearUsuario($datos['nombre'], $datos['email'], $password);
+            guardarMensaje('success', 'Cuenta creada. Ya puedes iniciar sesión.');
+            header('Location: login.php');
+            exit;
+        } catch (PDOException $e) {
+            if ($e->getCode() !== '23000') {
+                throw $e; 
+            }
+            $errores['email'] = 'Ya existe una cuenta con ese email.';
+        }
+    }
 }
 
 $titulo = "Crear cuenta";
 require_once("includes/header.php");
 ?>
 
-    
+
 <form action="registro.php" method="post">
     <?= campoCsrf() ?>
     <div class="mb-3">
@@ -40,11 +48,8 @@ require_once("includes/header.php");
             id="nombre"
             value="<?= e($datos['nombre']) ?>"
             aria-describedby="nameHelpId"
-            placeholder="Nombre"
-        />
-        <small id="nameHelpId" class="form-text text-body-secondary"
-            >Introduce tu nombre</small
-        >
+            placeholder="Nombre" />
+        <small id="nameHelpId" class="form-text text-body-secondary">Introduce tu nombre</small>
         <?php if (isset($errores['nombre'])): ?>
             <div class="invalid-feedback"><?= e($errores['nombre']) ?></div>
         <?php endif; ?>
@@ -58,11 +63,8 @@ require_once("includes/header.php");
             id="email"
             value="<?= e($datos['email']) ?>"
             aria-describedby="emailHelpId"
-            placeholder="abc@mail.com"
-        />
-        <small id="emailHelpId" class="form-text text-body-secondary"
-            >Introduce tu correo electronico</small
-        >
+            placeholder="abc@mail.com" />
+        <small id="emailHelpId" class="form-text text-body-secondary">Introduce tu correo electronico</small>
         <?php if (isset($errores['email'])): ?>
             <div class="invalid-feedback"><?= e($errores['email']) ?></div>
         <?php endif; ?>
@@ -76,8 +78,7 @@ require_once("includes/header.php");
             class="form-control <?= isset($errores['password']) ? 'is-invalid' : '' ?>"
             name="password"
             id="password"
-            placeholder="Contraseña"
-        />
+            placeholder="Contraseña" />
         <?php if (isset($errores['password'])): ?>
             <div class="invalid-feedback"><?= e($errores['password']) ?></div>
         <?php endif; ?>
@@ -90,21 +91,19 @@ require_once("includes/header.php");
             class="form-control <?= isset($errores['password2']) ? 'is-invalid' : '' ?>"
             name="password2"
             id="password2"
-            placeholder="Repite la contraseña"
-        />
-        <?php if(isset($errores['password2'])): ?>
+            placeholder="Repite la contraseña" />
+        <?php if (isset($errores['password2'])): ?>
             <div class="inva;od-feedback"><?= e($errores['password2']) ?></div>
         <?php endif; ?>
     </div>
 
     <button
         type="submit"
-        class="btn btn-primary"
-    >
+        class="btn btn-primary">
         Crear Cuenta
     </button>
-    
-    
+
+
 </form>
 
 

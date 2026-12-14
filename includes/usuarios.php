@@ -1,61 +1,38 @@
 <?php
 declare(strict_types=1);
 
-const ARCHIVO_USUARIOS = __DIR__ . '/../datos/usuarios.json';
-
-function obtenerUsuarios(): array {
-
-    if(!is_file(ARCHIVO_USUARIOS)) {
-        return [];
-    }
-
-    $usuarios = json_decode((string) file_get_contents(ARCHIVO_USUARIOS), true);
-
-    return is_array($usuarios) ? $usuarios : [];
-}
-
-function guardarUsuarios(array $usuarios): void {
-
-    file_put_contents(
-        ARCHIVO_USUARIOS,
-        json_encode($usuarios, JSON_PRETTY_PRINT |
-         JSON_UNESCAPED_UNICODE),
-        LOCK_EX
-    );
-}
-
 function buscarUsuarioPorEmail(string $email): ?array {
-    $email = trim(mb_strtolower($email));
+    
+    $stmt = db()->prepare(
+        'SELECT id, nombre, email, password, rol FROM usuarios WHERE email = :email'
+    );
+    $stmt->execute([':email' => mb_strtolower(trim($email))]);
+    $usuario = $stmt->fetch();
 
-    $usuarios = obtenerUsuarios();
-
-    foreach($usuarios as $usuario){
-        if($usuario["email"] === $email){
-            return $usuario;
-        }
-    }
-    return null;
+    return $usuario === false ? null : $usuario;
 }
 
 function crearUsuario(string $nombre, string $email, string $password): array {
 
-    $usuarios = obtenerUsuarios();
-
-    if(empty($usuarios)){
-        $id = 1;
-    } else {
-    $id = max(array_column($usuarios, "id")) + 1;
-    }
     $usuario = [
-        "id" => $id,
-        "nombre" => $nombre,
-        "email" => mb_strtolower($email),
-        "password" => password_hash($password, PASSWORD_DEFAULT),
-        "creado" => date('Y-m-d H:i:s')
+        'nombre' => trim($nombre),
+        'email' => mb_strtolower(trim($email)),
+        'password' => password_hash($password, PASSWORD_DEFAULT),
+        'rol' => 'cliente'
     ];
 
-    $usuarios[] = $usuario;
-    guardarUsuarios($usuarios);
+    $stmt = db()->prepare(
+        'INSERT INTO usuarios (nombre, email, password, rol) VALUES (:nombre, :email, :password, :rol)'
+    );
+
+    $stmt->execute([
+        ':nombre' => $usuario['nombre'],
+        ':email' => $usuario['email'],
+        ':password' => $usuario['password'],
+        ':rol' => $usuario['rol']
+    ]);
+
+    $usuario['id'] = (int) db()->lastInsertId();
 
     return $usuario;
 }
@@ -104,19 +81,17 @@ function validarRegistro(string $nombre, string $email, string $password, string
 
 function actualizarHash(array $usuario, string $passwordUsuario): void{
 
-    $datos = json_decode(file_get_contents(ARCHIVO_USUARIOS), true) ?: [];
+    $stmt = db()->prepare(
+        'UPDATE usuarios SET password = :password WHERE id = :id'
+    );
 
-    foreach($datos as &$u) {
-        if($u["email"] === $usuario["email"]){
-            $u["password"] = password_hash($passwordUsuario, PASSWORD_DEFAULT);
-            break;
-        }
-    }
-    unset($u);
-
-    file_put_contents(ARCHIVO_USUARIOS, json_encode($datos, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE), LOCK_EX);
+    $stmt->execute([
+        ':password' => password_hash($passwordUsuario, PASSWORD_DEFAULT),
+        ':id' => $usuario['id']
+    ]);
 }
 
+/*
 function cambiarNombre($usuario, $nombreNuevo): bool{
 
     $nombreNuevo = trim($nombreNuevo);
@@ -182,4 +157,5 @@ function cambiarContrasenya($usuario, $oldPassword, $newPassword): bool {
     );
     return true;
 }
+*/
 ?>
