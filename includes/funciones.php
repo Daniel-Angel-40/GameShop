@@ -92,12 +92,24 @@ function valorInventario(array $productos): float
   return $total;
 }
 
-function calcularPorcentaje(float $precio, float $precio_antes): float
-{
+function calcularDescuento(float $precio, float $descuento): float{
+  
+  $descuento = $precio * ($descuento / 100);
+  return round($precio - $descuento, 2);
+}
 
-  return round(((1 - $precio / $precio_antes) * 100));
+function calcularAhorro(float $precio, float $descuento): float
+{
+  $ahorro = $precio * ($descuento / 100);
+  return round($ahorro, 2);
 
 }
+
+function formatearFecha(string $fecha): string {
+
+  return date('d/m/Y', strtotime($fecha));
+}
+
 
 function e(string $texto): string{
   return htmlspecialchars($texto, ENT_QUOTES, 'UTF-8');

@@ -1,139 +1,154 @@
 <?php
-$titulo = "Producto";
 require_once("includes/inicio.php");
-$id = intval($_GET['id'] ?? 0);
 
-$producto = null;
+$id = filter_var($_GET['id'] ?? '', FILTER_VALIDATE_INT, ['options' => ['min_range' => 1]]);
 
-foreach($productos as $p){
-  if($p["id"] === $id){
-    $producto = $p;
-    break;
-  }
+$producto = $id === false ? null : buscarProducto($id);
+
+if ($producto === null) {
+  http_response_code(404);
+  $titulo = 'Producto no encontrado';
+  require_once("includes/header.php");
+  echo '<h1 class="h2 fw-semibold mb-2">Ese juego no esta en nuestro catalgo</h1>';
+  echo '<a href="catalogo.php" class="btn btn-primary mt-3">← Volver al catálogo</a>';
+  require_once 'includes/footer.php';
+  exit;
 }
-
-if($producto === null){
-  die("Producto no encontrado");
-}
+$titulo = $producto['nombre'];
 require_once("includes/header.php");
 ?>
 
 <!-- BREADCRUMB -->
 <nav aria-label="breadcrumb" class="mb-4">
-    <ol class="breadcrumb">
-        <li class="breadcrumb-item">
-            <a href="index.php">Inicio</a>
-        </li>
-        <li class="breadcrumb-item">
-            <a href="catalogo.php">Catálogo</a>
-        </li>
-        <li class="breadcrumb-item active">
-            <?=$producto["titulo"]?>
-        </li>
-    </ol>
+  <ol class="breadcrumb">
+    <li class="breadcrumb-item">
+      <a href="index.php">Inicio</a>
+    </li>
+    <li class="breadcrumb-item">
+      <a href="catalogo.php">Catálogo</a>
+    </li>
+    <li class="breadcrumb-item active">
+      <?= $producto["nombre"] ?>
+    </li>
+  </ol>
 </nav>
 
 <!-- FICHA: imagen izquierda (col-5) + datos derecha (col-7) -->
 <div class="row g-5 mb-5">
 
-    <!-- Columna imagen -->
-    <div class="col-md-5">
-        <div class="bg-light rounded-3 d-flex align-items-center
+  <!-- Columna imagen -->
+  <div class="col-md-5">
+    <div class="bg-light rounded-3 d-flex align-items-center
                       justify-content-center position-relative"
-             style="height: 320px; font-size: 7rem;">
-            <?= $producto["emoji"]?>
-            <!-- Badge oferta si aplica -->
-            <?php
-            if($producto["precio_antes"] !== null){
-                print('<span class="position-absolute top-0 end-0 m-3
+      style="height: 320px; font-size: 7rem;">
+      <?= $producto["emoji"] ?>
+      <!-- Badge oferta si aplica -->
+      <?php
+      if ($producto["descuento"] !== 0) {
+        print('<span class="position-absolute top-0 end-0 m-3
                              badge text-bg-danger fs-6">
-                    '.calcularPorcentaje($producto["precio"], $producto["precio_antes"]).'%
+                    - ' . e($producto['descuento']) . ' %
                 </span>');
-              } 
-              ?>
-        </div>
+      }
+      ?>
+    </div>
+  </div>
+
+  <!-- Columna datos -->
+  <div class="col-md-7">
+
+    <!-- Badge plataforma + género -->
+    <div class="d-flex gap-2 mb-2">
+      <span class="badge text-bg-success"><?= $producto["plataforma"] ?></span>
+      <span class="badge text-bg-secondary">
+        <?= e($producto["genero"]) ?>
+      </span>
+      <?php if ($producto['destacado']): ?>
+        <span class="badge ">
+          ⭐
+        </span>
+      <?php endif ?>
     </div>
 
-    <!-- Columna datos -->
-    <div class="col-md-7">
+    <!-- Título -->
+    <h1 class="h2 fw-semibold mb-2">
+      <?= $producto["nombre"] ?>
+    </h1>
 
-        <!-- Badge plataforma + género -->
-        <div class="d-flex gap-2 mb-2">
-            <span class="badge text-bg-success"><?=$producto["plataforma"]?></span>
-            <span class="badge text-bg-secondary">
-                <?=e($producto["genero"])?>
-            </span>
-        </div>
+    <p class="text-muted mb-4">
+      Fecha de lanzamiento: <?= e(formatearFecha($producto['lanzamiento'])) ?>
+    </p>
+    <!-- Descripción -->
+    <p class="text-muted mb-4">
+      <?= e($producto['descripcion']) ?>
+    </p>
 
-        <!-- Título -->
-        <h1 class="h2 fw-semibold mb-2">
-            <?= $producto["titulo"]?>
-        </h1>
+    <!-- Bloque de precio -->
+    <div class="mb-4">
+      <span class="fs-3 fw-bold text-primary">
+        <?= e(calcularDescuento($producto['precio'], $producto['descuento'])) . ' €' ?>
+      </span>
 
-        <!-- Estrellas -->
-        <div class="text-warning fs-5 mb-3">
-            ★★★★☆
-            <small class="text-muted fs-6 ms-1">
-                (4/5)
-            </small>
-        </div>
-
-        <!-- Descripción -->
-        <p class="text-muted mb-4">
-            La secuela de Breath of the Wild. Explora Hyrule con nuevas habilidades y un vasto mundo en el cielo.
-        </p>
-
-        <!-- Bloque de precio -->
-        <div class="mb-4">
-            <span class="fs-3 fw-bold text-primary">
-              <?= e(precio_formateado($producto["precio"]))?>
-            </span>
-           
-            <?php
-            if($producto["precio_antes"] !== null){
-                print('<span class="fs-5 text-muted text-decoration-line-through ms-2">
-                   '.e(precio_formateado($producto["precio_antes"])).'
+      <?php
+      if ($producto["descuento"] !== 0) {
+        print('<span class="fs-5 text-muted text-decoration-line-through ms-2">
+                   ' . e($producto['precio']) . ' €
                 </span>
                 <span class="badge text-bg-danger ms-2">
-                  Ahorras ' .$producto["precio_antes"] - $producto["precio"].' €
+                  Ahorras ' . calcularAhorro($producto['precio'], $producto['descuento']) . ' €
                 </span>');
-            }
-              ?>
-        </div>
+      }
+      ?>
+    </div>
 
-        <!-- Versión UD2: enlace GET -->
-        <?php
-        if($producto["stock"] === 0){
-          $noDisponible = "btn btn-sm btn-primary text-decoration-line-through ms-1 bg-danger opacity-50 disabled"; 
-        } else {
-          $noDisponible = 'btn btn-sm btn-primary';
-        }
-        print('
-        <form action="carrito.php" method="post">
-                    <input type="hidden" name="id" value="'.$producto["id"].'">
-                    <input type="hidden" name="cantidad" value="1">
-                    <button type="submit" name="accion" value="agregar" class="'.$noDisponible.'">+ Carrito</button>
-                </form>');
-        ?>
-        <a href="catalogo.php" class="btn btn-outline-secondary btn-lg">
-            ← Volver al catálogo
-        </a>
+    <!-- Versión UD2: enlace GET -->
+    <?php
+    $max = min((int)$producto["stock"], MAX_POR_PRODUCTO);
 
-        <!-- Aviso de envío gratis -->
-        <?php
-        if($producto["precio"] >= ENVIO_GRATIS_DESDE){
-            print('<div class="alert alert-success d-flex align-items-center mt-3 py-2">
+    if ($max === 0) {
+      $noDisponible = "btn btn-sm btn-primary text-decoration-line-through ms-1 bg-danger opacity-50 disabled";
+    } else {
+      $noDisponible = "btn btn-sm btn-primary";
+    }
+    ?>
+
+    <form action="carrito.php" method="post" class="d-flex gap-2 mb-3">
+      <?= campoCsrf() ?>
+      <input type="hidden" name="id" value="<?= (int)$producto['id'] ?>">
+
+      <?php if ($max > 0): ?>
+        <select name="cantidad" class="form-select form-select-sm w-auto">
+          <?php for ($i = 1; $i <= $max; $i++): ?>
+            <option value="<?= $i ?>"><?= $i ?></option>
+          <?php endfor; ?>
+        </select>
+      <?php endif; ?>
+
+      <button type="submit" name="accion" value="agregar"
+        class="<?= $noDisponible ?>"
+        <?= $max === 0 ? 'disabled' : '' ?>>
+        <?= $max === 0 ? 'Agotado' : '+ Carrito' ?>
+      </button>
+    </form>
+    <a href="catalogo.php" class="btn btn-outline-secondary btn-lg">
+      ← Volver al catálogo
+    </a>
+
+    <!-- Aviso de envío gratis -->
+    <?php
+    if ($producto["precio"] >= ENVIO_GRATIS_DESDE) {
+      print('<div class="alert alert-success d-flex align-items-center mt-3 py-2">
                 ✅ Este producto incluye envío gratis
             </div>');
-        } else {
-            print('<div class="alert alert-light d-flex align-items-center mt-3 py-2">
+    } else {
+      print('<div class="alert alert-light d-flex align-items-center mt-3 py-2">
                 🚚 Añade <strong>&nbsp;
-                    '.ENVIO_GRATIS_DESDE - $producto["precio"].' €
+                    ' . ENVIO_GRATIS_DESDE - $producto["precio"] . ' €
                 </strong>&nbsp; más para envío gratis
             </div>');
-          }
-            ?>
-    </div>
+    }
+    ?>
+  </div>
 </div>
 <!-- fin row ficha -->
 
@@ -141,142 +156,132 @@ require_once("includes/header.php");
 <!-- PRODUCTOS RELACIONADOS -->
 <section class="mt-2 mb-5">
 
-    <h4 class="mb-3">
-        También te puede interesar
-        <small class="text-muted fs-6">
-            — más juegos de Aventuras
-        </small>
-    </h4>
+  <h4 class="mb-3">
+    También te puede interesar
+    <small class="text-muted fs-6">
+      — más juegos de Aventuras
+    </small>
+  </h4>
 
-    <div class="row row-cols-1 row-cols-md-2 row-cols-lg-4 g-3">
-        <div class="col">
-            <div class="card h-100 shadow-sm">
+  <div class="row row-cols-1 row-cols-md-2 row-cols-lg-4 g-3">
+    <div class="col">
+      <div class="card h-100 shadow-sm">
 
-                <div class="card-img-top bg-light d-flex align-items-center
+        <div class="card-img-top bg-light d-flex align-items-center
                               justify-content-center fs-2 position-relative"
-                     style="height: 90px;">
-                   🕷️
-                    <div class="position-absolute top-0 start-0 m-1">
-                        <span class="badge text-bg-primary">PS5</span>
-                    </div>
-                </div>
-
-                <div class="card-body d-flex flex-column">
-                    <h6 class="card-title mb-1">
-                        Marvel's Spider-Man 2
-                    </h6>
-                    <div class="text-warning small">
-                        ★★★★★
-                    </div>
-                    <div class="mt-auto pt-2 d-flex justify-content-between align-items-center">
-                        <span class="fw-semibold text-primary">
-                            49,99 €
-                        </span>
-                        <a href="#"
-                           class="btn btn-sm btn-outline-primary">
-                            Ver ficha
-                        </a>
-                    </div>
-                </div>
-
-            </div>
-        </div>
-        <div class="col">
-            <div class="card h-100 shadow-sm">
-
-                <div class="card-img-top bg-light d-flex align-items-center
-                              justify-content-center fs-2 position-relative"
-                     style="height: 90px;">
-                   🧙
-                    <div class="position-absolute top-0 start-0 m-1">
-                        <span class="badge text-bg-warning">PC</span>
-                    </div>
-                </div>
-
-                <div class="card-body d-flex flex-column">
-                    <h6 class="card-title mb-1">
-                        Hogwarts Legacy
-                    </h6>
-                    <div class="text-warning small">
-                        ★★★★☆
-                    </div>
-                    <div class="mt-auto pt-2 d-flex justify-content-between align-items-center">
-                        <span class="fw-semibold text-primary">
-                            34,99 €
-                        </span>
-                        <a href="#"
-                           class="btn btn-sm btn-outline-primary">
-                            Ver ficha
-                        </a>
-                    </div>
-                </div>
-
-            </div>
+          style="height: 90px;">
+          🕷️
+          <div class="position-absolute top-0 start-0 m-1">
+            <span class="badge text-bg-primary">PS5</span>
+          </div>
         </div>
 
+        <div class="card-body d-flex flex-column">
+          <h6 class="card-title mb-1">
+            Marvel's Spider-Man 2
+          </h6>
+          <div class="text-warning small">
+            ★★★★★
+          </div>
+          <div class="mt-auto pt-2 d-flex justify-content-between align-items-center">
+            <span class="fw-semibold text-primary">
+              49,99 €
+            </span>
+            <a href="#"
+              class="btn btn-sm btn-outline-primary">
+              Ver ficha
+            </a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+    <div class="col">
+      <div class="card h-100 shadow-sm">
+
+        <div class="card-img-top bg-light d-flex align-items-center
+                              justify-content-center fs-2 position-relative"
+          style="height: 90px;">
+          🧙
+          <div class="position-absolute top-0 start-0 m-1">
+            <span class="badge text-bg-warning">PC</span>
+          </div>
+        </div>
+
+        <div class="card-body d-flex flex-column">
+          <h6 class="card-title mb-1">
+            Hogwarts Legacy
+          </h6>
+          <div class="text-warning small">
+            ★★★★☆
+          </div>
+          <div class="mt-auto pt-2 d-flex justify-content-between align-items-center">
+            <span class="fw-semibold text-primary">
+              34,99 €
+            </span>
+            <a href="#"
+              class="btn btn-sm btn-outline-primary">
+              Ver ficha
+            </a>
+          </div>
+        </div>
+
+      </div>
     </div>
 
+  </div>
+
 </section>
-    </main>
+</main>
 
-        <!-- 5.- Sección Footer-->
-    <footer class="bg-dark text-light py-4 mt-5">
-      <div class="container">
-        <div class="row">
-          <div class="col-md-4 mb-3">
-            <h6 class="fw-semibold">🎮 GameShop</h6>
-            <p class="text-secondary small">
-              Los mejores videojuegos al mejor precio
-            </p>
-          </div>
-          <div class="col-md-4 mb-3">
-            <h6 class="fw-semibold">Navegación</h6>
-            <ul class="list-unstyled small">
-              <li>
-                <a href="#" class="text-secondary text-decoration-none"
-                  >Inicio</a
-                >
-              </li>
-              <li>
-                <a href="#" class="text-secondary text-decoration-none"
-                  >Catálogo</a
-                >
-              </li>
-              <li>
-                <a href="#" class="text-secondary text-decoration-none"
-                  >Contacto</a
-                >
-              </li>
-            </ul>
-          </div>
-          <div class="col-md-4 mb-3">
-            <h6 class="fw-semibold">Contacto</h6>
-            <p class="text-secondary small">
-              <i class="bi bi-envelope"></i> info@gameshop.com<br />
-              <i class="bi bi-geo-alt"></i> Almoradí, España
-            </p>
-          </div>
-        </div>
-        <hr class="border-secondary" />
-        <div class="d-flex justify-content-between small text-secondary">
-          <span>&copy; 2026 GameShop · Todos los derechos reservados</span>
-          <div class="d-flex gap-3">
-            <a href="#" class="text-secondary text-decoration-none"
-              >Aviso legal</a
-            >
-            <a href="#" class="text-secondary text-decoration-none"
-              >Privacidad</a
-            >
-          </div>
-        </div>
+<!-- 5.- Sección Footer-->
+<footer class="bg-dark text-light py-4 mt-5">
+  <div class="container">
+    <div class="row">
+      <div class="col-md-4 mb-3">
+        <h6 class="fw-semibold">🎮 GameShop</h6>
+        <p class="text-secondary small">
+          Los mejores videojuegos al mejor precio
+        </p>
       </div>
-    </footer>
+      <div class="col-md-4 mb-3">
+        <h6 class="fw-semibold">Navegación</h6>
+        <ul class="list-unstyled small">
+          <li>
+            <a href="#" class="text-secondary text-decoration-none">Inicio</a>
+          </li>
+          <li>
+            <a href="#" class="text-secondary text-decoration-none">Catálogo</a>
+          </li>
+          <li>
+            <a href="#" class="text-secondary text-decoration-none">Contacto</a>
+          </li>
+        </ul>
+      </div>
+      <div class="col-md-4 mb-3">
+        <h6 class="fw-semibold">Contacto</h6>
+        <p class="text-secondary small">
+          <i class="bi bi-envelope"></i> info@gameshop.com<br />
+          <i class="bi bi-geo-alt"></i> Almoradí, España
+        </p>
+      </div>
+    </div>
+    <hr class="border-secondary" />
+    <div class="d-flex justify-content-between small text-secondary">
+      <span>&copy; 2026 GameShop · Todos los derechos reservados</span>
+      <div class="d-flex gap-3">
+        <a href="#" class="text-secondary text-decoration-none">Aviso legal</a>
+        <a href="#" class="text-secondary text-decoration-none">Privacidad</a>
+      </div>
+    </div>
+  </div>
+</footer>
 
-    <!-- Incluimos Js Bootstrap-->
-    <script
-      src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
-      integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
-      crossorigin="anonymous"
-    ></script>
-  </body>
+<!-- Incluimos Js Bootstrap-->
+<script
+  src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+  integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+  crossorigin="anonymous"></script>
+</body>
+
 </html>

@@ -2,7 +2,7 @@
 declare(strict_types=1);
 
 const COLUMNAS_PRODUCTO = 'id, nombre, plataforma, genero, precio, descuento,
-valoracion, emoji, stock, lanzamiento, destacado';
+valoracion, emoji, stock, lanzamiento, destacado, descripcion';
 
 function obtenerProductos(): array {
     
@@ -26,7 +26,8 @@ function filaAProducto(array $fila): array {
         'emoji'     => $fila['emoji'],
         'stock'     => (int) $fila['stock'],
         'lanzamiento' => $fila['lanzamiento'],
-        'destacado' => (bool) $fila['destacado']
+        'destacado' => (bool) $fila['destacado'],
+        'descripcion' => (string) $fila['descripcion']
     ];
 }
 
