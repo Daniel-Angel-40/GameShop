@@ -64,6 +64,7 @@ include_once("includes/header.php");
   <div class="row row-cols-1 row-cols-md-2 row-cols-lg-4 g-4 mb-5">
     <?php
 
+    $productos = obtenerProductos();
     $productos_destacados = obtenerDestacados($productos);
     $cantProductos = count($productos);
     $cantProductosDestc = count($productos_destacados);
@@ -71,7 +72,7 @@ include_once("includes/header.php");
     $valorInventario = precio_formateado($valorInventario);
 
     foreach ($productos_destacados as $clave => $valor) {
-      $url = "producto.php?slug=". urlencode(generarSlug($valor['titulo']));
+      $url = "producto.php?slug=". urlencode(generarSlug($valor['nombre']));
       print('
     <!-- Col 1-->
     <div class="col">
@@ -89,9 +90,9 @@ include_once("includes/header.php");
       print('
           <!-- Badge OFERTA si tiene precio anterior -->
           ');
-      if ($valor['precio_antes'] != null) {
+      if ($valor['descuento'] !== 0) {
 
-        $resultado = calcularPorcentaje($valor['precio'], $valor['precio_antes']);
+        $resultado = calcularAhorro($valor['precio'], $valor['descuento']);
         print('<div class="position-absolute top-0 end-0 m-2">
             <span class="badge text-bg-danger">
             -' . $resultado . '%
@@ -104,7 +105,7 @@ include_once("includes/header.php");
         <!-- Cuerpo de la card -->
         <div class="card-body d-flex flex-column">
           <h6 class="card-title mb-1">
-            ' . e(($valor['titulo'])) . '
+            ' . e(($valor['nombre'])) . '
           </h6>
           <small class="text-muted">
            ' . e($valor['genero']) . '
@@ -114,9 +115,9 @@ include_once("includes/header.php");
           <div
             class="mt-auto pt-3 d-flex justify-content-between align-items-center">
             <div>
-              <span class="fw-semibold text-primary fs-6">' . e(precio_formateado($valor['precio'])) . '</span>');
-      if ($valor['precio_antes'] != null) {
-        print('<small class="text-muted text-decoration-line-through ms-1">' . e(precio_formateado($valor['precio_antes'])) .
+              <span class="fw-semibold text-primary fs-6">' . e(precio_formateado(calcularDescuento($valor['precio'], $valor['descuento']))) . '</span>');
+      if ($valor['descuento'] !== 0) {
+        print('<small class="text-muted text-decoration-line-through ms-1">' . e(precio_formateado($valor['precio'])) .
           '</small>');
       }
 
