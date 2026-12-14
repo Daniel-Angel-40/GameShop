@@ -32,4 +32,9 @@ const COSTE_ENVIO = 4.95; // € por pedido
 const MAX_POR_PRODUCTO = 10; // unidades maximas de un mismo juego
 
 const PAGINAS_VOLVER = ['catalogo.php', 'carrito.php', 'checkout.php'];
+
+const DB_HOST = 'localhost';
+const DB_NAME = 'gameshop';
+const DB_USER = 'root';
+const DB_PASS = '';
 ?>
