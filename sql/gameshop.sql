@@ -14,6 +14,7 @@ CREATE TABLE productos (
  stock INT UNSIGNED NOT NULL DEFAULT 0,
  lanzamiento DATE NULL,
  destacado BOOLEAN NOT NULL DEFAULT FALSE,
+ descripcion VARCHAR(300),
  CHECK (descuento <= 100)
 ) ENGINE=InnoDB;
 
