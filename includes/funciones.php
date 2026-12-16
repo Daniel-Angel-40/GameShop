@@ -114,4 +114,8 @@ function formatearFecha(string $fecha): string {
 function e(string $texto): string{
   return htmlspecialchars($texto, ENT_QUOTES, 'UTF-8');
 }
+
+function numeroPedido(int $id): string {
+  return 'GS-' . str_pad((string) $id, 6, '0', STR_PAD_LEFT);
+}
 ?>

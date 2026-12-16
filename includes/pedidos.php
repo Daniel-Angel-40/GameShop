@@ -35,12 +35,11 @@ function crearPedido(int $usuarioId, array $lineas, array $totales, array $envio
         );
 
         foreach($lineas as $l) {
-            $p = $l['producto'];
 
             $restarStock->execute([$l['cantidad'], $l['id'], $l['cantidad']]);
 
             if ($restarStock->rowCount() === 0){
-                throw new RuntimeException("No queda stock suficiente de " . $p);
+                throw new RuntimeException("No queda stock suficiente de " . $l['producto']);
             }
 
             $insertarLinea->execute([$pedidoId, $l['id'], $l['cantidad'], $l['unitario']]);
@@ -55,5 +54,48 @@ function crearPedido(int $usuarioId, array $lineas, array $totales, array $envio
 
         throw $e;
     }
+}
+
+function obtenerPedido(int $id, int $usuarioId): ?array {
+
+    $stmt = db()->prepare(
+        'SELECT id, total, gastos_envio, nombre, direccion, cp, ciudad, estado, creado
+        FROM pedidos WHERE id = :id AND usuario_id = :usuario_id'
+    );
+
+    $stmt->execute([':id' => $id, ':usuario_id' => $usuarioId]);
+    $pedido = $stmt->fetch();
+
+    if($pedido === false){
+        return null;
+    }
+
+    $stmt = db()->prepare(
+        'SELECT d.cantidad, d.precio_unitario, p.nombre, p.plataforma 
+        FROM pedido_detalle d JOIN productos p ON p.id = d.producto_id
+        WHERE d.pedido_id = :id'
+    );
+
+    $stmt->execute([':id' => $id]);
+
+    $pedido['lineas'] = [];
+
+    foreach($stmt->fetchAll() as $f) {
+        $cantidad = (int) $f['cantidad'];
+        $unitario = (float) $f['precio_unitario'];
+
+        $pedido['lineas'][] = [
+            'nombre' => $f['nombre'],
+            'plataforma' => $f['plataforma'],
+            'cantidad' => $cantidad,
+            'unitario' => $unitario,
+            'subtotal' => $cantidad * $unitario
+        ];
+    }
+
+    $pedido['total'] = (float) $pedido['total'];
+    $pedido['gastos_envio'] = (float) $pedido['gastos_envio'];
+
+    return $pedido;
 }
 ?>
