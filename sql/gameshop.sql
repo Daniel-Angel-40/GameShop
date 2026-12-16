@@ -73,3 +73,7 @@ TRUE),
 INSERT INTO usuarios (nombre, email, password, rol) VALUES
 ('Administrador', 'admin@gameshop.es',
 '$2y$10$D.6b9aM7f9GY/Ye479ka7uRixBwYhtw6mLqQ6z.Xx8IpvtsCjiniu', 'admin');
+
+-- Usuario exclusivo de gameshop
+CREATE USER 'gameshop'@'localhost' IDENTIFIED BY 'gameshop1234';
+GRANT SELECT, INSERT, UPDATE, DELETE ON gameshop.* TO 'gameshop'@'localhost';

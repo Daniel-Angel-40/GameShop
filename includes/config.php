@@ -35,6 +35,6 @@ const PAGINAS_VOLVER = ['catalogo.php', 'carrito.php', 'checkout.php'];
 
 const DB_HOST = 'localhost';
 const DB_NAME = 'gameshop';
-const DB_USER = 'root';
-const DB_PASS = '';
+const DB_USER = 'gameshop';
+const DB_PASS = 'gameshop1234';
 ?>
