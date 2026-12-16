@@ -39,11 +39,11 @@ function lineasCarrito(): array{
             continue;
         }
     $lineas[] = [
-        'id' => $id,
+        'id' => (int) $id,
         'producto' => $p['nombre'],
-        'cantidad' => $cantidad,
-        'unitario' => $p['precio'],
-        'subtotal' => $p['precio'] * $cantidad
+        'cantidad' => (int )$cantidad,
+        'unitario' => (float) $p['precio'],
+        'subtotal' => (float) $p['precio'] * $cantidad
     ];
     }
     return $lineas;

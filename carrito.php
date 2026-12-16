@@ -25,7 +25,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         guardarMensaje("warning", "Solo pudes llevar " . $producto['stock'] . "unidad(es) de «" . $producto['titulo'] . "».");
       } else {
         agregarAlCarrito($producto, $cantidad);
-        guardarMensaje("success", "«" . $producto['titulo'] . "» añadido al carrito.");
+        guardarMensaje("success", "«" . $producto['nombre'] . "» añadido al carrito.");
       }
       break;
     case "actualizar":

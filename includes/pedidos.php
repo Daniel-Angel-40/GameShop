@@ -37,13 +37,13 @@ function crearPedido(int $usuarioId, array $lineas, array $totales, array $envio
         foreach($lineas as $l) {
             $p = $l['producto'];
 
-            $restarStock->execute([$l['cantidad'], $p['id'], $l['cantidad']]);
+            $restarStock->execute([$l['cantidad'], $l['id'], $l['cantidad']]);
 
             if ($restarStock->rowCount() === 0){
-                throw new RuntimeException("No queda stock suficiente de " . $p['nombre']);
+                throw new RuntimeException("No queda stock suficiente de " . $p);
             }
 
-            $insertarLinea->execute([$pedidoId, $p['id'], $l['cantidad'], $l['unitario']]);
+            $insertarLinea->execute([$pedidoId, $l['id'], $l['cantidad'], $l['unitario']]);
         }
 
         $pdo->commit();
