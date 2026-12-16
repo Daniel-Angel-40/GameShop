@@ -42,8 +42,8 @@ CREATE TABLE pedidos (
 
 CREATE TABLE pedido_detalle (
     id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
-    pedido_id INT UNSIGNED NOT NULL UNIQUE,
-    producto_id INT UNSIGNED NOT NULL UNIQUE,
+    pedido_id INT UNSIGNED NOT NULL,
+    producto_id INT UNSIGNED NOT NULL,
     cantidad TINYINT UNSIGNED NOT NULL,
     precio_unitario DECIMAL(6,2) NOT NULL,
     CONSTRAINT fk_pedido_detalle_pedidos FOREIGN KEY(pedido_id) REFERENCES pedidos(id) ON DELETE CASCADE,
